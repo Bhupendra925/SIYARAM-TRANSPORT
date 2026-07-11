@@ -1,0 +1,152 @@
+{
+  "theme": {
+    "colors": {
+      "primary": {
+        "DEFAULT": "#0C447C",
+        "hover": "#082F57",
+        "description": "Deep Blue - Used for headers, main navigation, footer, and trust-building textual accents. Never use as a gradient."
+      },
+      "secondary": {
+        "DEFAULT": "#E85D25",
+        "hover": "#CC4E1B",
+        "description": "Bold Orange - Used strictly for primary CTAs (Call to Actions), active states, and critical highlights to draw the driver's attention."
+      },
+      "background": {
+        "default": "#F4F7FA",
+        "card": "#FFFFFF",
+        "description": "Light, slightly cool off-white background to ensure maximum readability in direct outdoor sunlight. Pure white for cards."
+      },
+      "text": {
+        "primary": "#111827",
+        "secondary": "#4B5563",
+        "on_brand": "#FFFFFF",
+        "description": "High-contrast dark gray/black for primary text. White text on primary and secondary color backgrounds."
+      },
+      "status": {
+        "success": "#16A34A",
+        "warning": "#EAB308",
+        "whatsapp": "#25D366"
+      }
+    },
+    "typography": {
+      "headings": {
+        "fontFamily": "'Barlow Condensed', sans-serif",
+        "weights": ["600", "700", "800"],
+        "description": "Industrial, sturdy, and highly legible. Perfect for a trucking/logistics brand."
+      },
+      "body": {
+        "fontFamily": "'Hind', sans-serif",
+        "weights": ["400", "500", "600"],
+        "description": "Highly legible on low-end mobile devices and provides excellent native support for Hindi script."
+      },
+      "hierarchy": {
+        "h1": "text-4xl sm:text-5xl font-bold tracking-tight uppercase",
+        "h2": "text-2xl sm:text-3xl font-bold uppercase",
+        "h3": "text-xl sm:text-2xl font-semibold",
+        "body": "text-base sm:text-lg leading-relaxed",
+        "micro": "text-xs sm:text-sm font-medium tracking-wide uppercase"
+      }
+    },
+    "spacing_and_layout": {
+      "container": "w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "mobile_first": true,
+      "tap_targets": "Minimum 48x48px for all interactive elements (buttons, inputs, links). Critical for drivers using phones.",
+      "padding": "Generous spacing. p-4 or p-6 for mobile cards. No cramped layouts.",
+      "shadows": {
+        "card": "shadow-[0_2px_12px_rgba(12,68,124,0.06)]",
+        "button": "shadow-[0_4px_14px_rgba(232,93,37,0.3)]"
+      },
+      "border_radius": {
+        "cards": "rounded-xl",
+        "buttons": "rounded-lg",
+        "inputs": "rounded-md"
+      }
+    }
+  },
+  "component_conventions": {
+    "buttons": {
+      "primary": "bg-[#E85D25] hover:bg-[#CC4E1B] text-white font-bold h-14 px-8 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 text-lg",
+      "secondary": "bg-[#0C447C] hover:bg-[#082F57] text-white font-semibold h-14 px-8 rounded-lg flex items-center justify-center gap-2 transition-colors text-lg",
+      "whatsapp": "bg-[#25D366] hover:bg-[#1DA851] text-white font-bold h-14 px-8 rounded-lg flex items-center justify-center gap-2 shadow-md w-full",
+      "call": "bg-white border-2 border-[#0C447C] text-[#0C447C] font-bold h-14 px-8 rounded-lg flex items-center justify-center gap-2 w-full"
+    },
+    "forms": {
+      "inputs": "h-14 border-2 border-gray-200 focus:border-[#0C447C] focus:ring-1 focus:ring-[#0C447C] rounded-md px-4 text-lg w-full bg-white",
+      "labels": "block text-sm font-bold text-[#0C447C] mb-2 uppercase tracking-wide",
+      "dropdowns": "h-14 border-2 border-gray-200 focus:border-[#0C447C] rounded-md px-4 text-lg w-full bg-white appearance-none"
+    },
+    "cards": {
+      "listing": "bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4",
+      "badges": "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+    },
+    "navigation": {
+      "header": "bg-[#0C447C] text-white sticky top-0 z-50 shadow-md",
+      "rules": "NEVER use a transparent background for the header. The logo and links must be instantly readable. Use a hamburger menu for mobile, explicit links for desktop."
+    }
+  },
+  "page_layouts": {
+    "home": {
+      "hero": "Dark blue or heavy image overlay background. Centered text: 'SIYARAM TRANSPORT'. Subtitle: 'Katangi Bypass, Jabalpur'.",
+      "ctas": "Vertical stack on mobile: 1. Register Your Truck (Orange), 2. Find Available Trucks (Blue outline), 3. Post Your Load / Maal Dein (Blue solid).",
+      "trust_cues": "Include 'Verified Trucks' badge and a 'Call Us: 8959871787' sticky footer or highly visible top bar."
+    },
+    "truck_registration": {
+      "structure": "Single column vertical form. Clearly segmented: Personal Info -> Truck Info -> Route Info.",
+      "fields": "Driver Name, Mobile, Truck Number, Truck Type (Open Body, Container, Trailer, Tanker, Other), Truck Length (14,17,19,20,22,32,Other), Weight Capacity (Tonnes), Current Location, Preferred Destination, Available From, Notes.",
+      "bilingual": "Use Hindi micro-copy (e.g., 'Truck Register करें') alongside English."
+    },
+    "load_posting": {
+      "structure": "Single column form.",
+      "fields": "Goods Type, Weight/Quantity, Pickup Location, Drop Location, Pickup Date, Truck Type Required, Contact Number, Rate (Optional)."
+    },
+    "listings_page": {
+      "filters": "Horizontal scrollable chips on mobile for quick filtering (Location, Truck Type, Date).",
+      "card_layout": "Header (Truck Type/Length) -> Body (Route A to B, Date) -> Footer (Split 50/50 Call & WhatsApp buttons)."
+    },
+    "confirmation_screen": {
+      "layout": "Success icon (Green check). Message: 'Registration Successful'. Massive WhatsApp button: 'Send via WhatsApp (918959871787)' with pre-filled wa.me link."
+    },
+    "contact": {
+      "layout": "Address block (Katangi Bypass Jabalpur), Click-to-call Phone (8959871787), Email (vickysondhiya075@gmail.com). Google Maps static embed."
+    }
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/5774277/pexels-photo-5774277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Bustling Indian highway with heavy vehicles. Use with a #0C447C/80 (Deep Blue 80% opacity) overlay to ensure text contrast."
+    },
+    "truck_listing_placeholder": {
+      "url": "https://images.unsplash.com/photo-1774013603273-03507c48a0e8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjB0cnVjayUyMGhpZ2h3YXl8ZW58MHx8fHwxNzgzNzkzNzQzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Truck driving on a winding road."
+    },
+    "load_listing_placeholder": {
+      "url": "https://images.unsplash.com/photo-1759826350352-c5b0b77729bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHw0fHxsb2dpc3RpY3MlMjBjYXJnbyUyMHdhcmVob3VzZXxlbnwwfHx8fDE3ODM3OTM3NDN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Logistics cargo containers."
+    },
+    "driver_trust_image": {
+      "url": "https://images.unsplash.com/photo-1554672408-730436b60dde?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxzbWFydHBob25lJTIwZGVsaXZlcnklMjBkcml2ZXIlMjB0cmFuc3BvcnR8ZW58MHx8fHwxNzgzNzkzNzQzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Person holding a cell phone. Used for the contact/WhatsApp callout section."
+    }
+  },
+  "instructions_to_main_agent": {
+    "core_rules": [
+      "Mobile-first is absolute priority. Assume a 360px viewport.",
+      "Do NOT use transparent headers. The navigation bar must be solid Deep Blue (#0C447C).",
+      "All interactive elements MUST have a data-testid attribute (e.g., data-testid='submit-truck-btn').",
+      "Use Shadcn UI for forms, dropdowns, and cards, but aggressively style them to remove the default 'Vercel' look, enforcing the industrial typography and bold colors.",
+      "Implement bilingual labels visually distinct (e.g., English in bold, Hindi smaller/muted below or alongside: 'Post Your Load / माल दें').",
+      "Do not use generic font Inter. Use 'Barlow Condensed' for headings and 'Hind' for body text (import via Google Fonts).",
+      "Buttons must be massive. Minimum height h-14 (56px) for easy tapping outdoors."
+    ],
+    "shadcn_customization": "Override default border radii to be slightly sharper (rounded-md instead of fully rounded) to fit the industrial theme. Override default gray buttons with the bold Orange and Blue palette.",
+    "wa_me_link": "Format for WhatsApp CTA: `https://wa.me/918959871787?text=...` with URL-encoded pre-filled text based on the form submission."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "NEVER create generic centered layouts with simplistic gradients.",
+    "NEVER use purple/neon themes. Stick STRICTLY to Bold Orange (#E85D25) and Deep Blue (#0C447C).",
+    "Avoid AI assistant emojis in UI (no 🤖🧠💡). Use proper Lucide icons (Truck, Package, Phone, MessageCircle).",
+    "Ensure contrast ratios exceed WCAG AA standards. High contrast is vital for drivers in sunlight.",
+    "Apply robust spacing. If a standard layout uses p-4, use p-6. Space creates clarity.",
+    "Use solid, sturdy UI elements over delicate glassmorphism. This is a logistics app, not a luxury fashion site."
+  ]
+}
