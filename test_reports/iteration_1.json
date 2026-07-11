@@ -1,0 +1,24 @@
+{
+  "summary": "Latency-sensitive first-finish testing for SIYARAM TRANSPORT Phase 1. Backend: /api/, POST/GET /api/trucks (with filters), POST/GET /api/loads (with filters), /api/stats all returned HTTP 200 with correct schema (uuid id, status='pending', ISO created_at). Frontend: Home page, Register Truck flow, Post Load flow, Confirmation with wa.me/918959871787 href, Listings tabs+filters+call/WA buttons, Contact page with iframe map (Katangi), and Mobile menu toggle/drawer all verified via data-testid selectors.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {message,status}",
+    "POST /api/trucks -> 200 returns uuid id, status='pending', ISO created_at",
+    "GET /api/trucks with filters (location regex, truck_type exact, min_capacity >=) works",
+    "POST /api/loads -> 200 with all fields incl optional rate/notes",
+    "GET /api/loads with pickup/truck_type filters works",
+    "GET /api/stats -> {trucks,loads} counts",
+    "Home page: brand, Katangi address, three CTAs present",
+    "Register Truck form submits and navigates to /confirmation; send-whatsapp-btn href starts with https://wa.me/918959871787?text=",
+    "Post Load form submits and navigates to /confirmation with correct wa.me href",
+    "Listings: 3 truck-card and 3 load-card items rendered; per-card call (tel:) and whatsapp (wa.me/{mobile}) buttons present",
+    "Listings filters (filter-location, destination, truck-type, min-capacity, pickup, drop, load-truck-type, date, apply/clear) all present",
+    "Contact page: address, phone (tel:8959871787), email (mailto:vickysondhiya075@gmail.com), call/WA buttons, iframe map src contains 'Katangi'",
+    "Mobile viewport 390px: mobile-menu-toggle opens mobile-menu drawer with nav links"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}
