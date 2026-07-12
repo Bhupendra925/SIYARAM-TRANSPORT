@@ -1,0 +1,28 @@
+{
+  "summary": "Iteration 8 — Commission-payment gate on /listings verified end-to-end. Backend regression: 26/26 pytest cases PASS (unchanged). Frontend: ContactGate component correctly hides driver/shipper Call+WhatsApp behind a bilingual gate panel on every truck-card-{id} and load-card-{id}. Verified: 17 truck-gate panels + 15 load-gate panels rendered; 0 truck-call-* elements in DOM pre-reveal (proving contact controls are actually hidden, not just visually covered). Panel content: -msg-en='Pay commission to confirm booking', -msg-hi='Booking confirm karne ke liye commission pay karein', -upi-id='vicky.sondhiya@ybl'. Pay Commission link href = 'upi://pay?pa=vicky.sondhiya%40ybl&pn=Siyaram+Transport&cu=INR' — starts with upi://pay?, contains url-encoded pa/pn/cu, and correctly OMITS 'am='. Clicking -pay-btn triggers window.open synchronously in onClick handler (monkey-patched window.open captured the exact upi:// URL); main page URL stayed on /listings — no top-frame navigation. Copy UPI: -copy-upi writes 'vicky.sondhiya@ybl' to navigator.clipboard (verified via clipboard.readText) and shows 'UPI ID copied' sonner toast. Siyaram-call href='tel:8959871787'. Siyaram-whatsapp href starts with 'https://wa.me/918959871787?text='. Reveal flow: clicking -reveal-btn removes the -panel and mounts -revealed containing truck-call-{id} (tel: link with driver mobile) and truck-whatsapp-{id} (wa.me link). Same for load cards — load-call-{id}+load-whatsapp-{id} revealed correctly. Zero console errors during the full flow.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ContactGate.jsx: openWa() is reused as the -pay-btn onClick handler. openWa calls e.preventDefault() and then window.open(url, '_blank', 'noopener,noreferrer'). On desktop the upi:// scheme handler is absent so the new tab shows a 'protocol not associated' page — that's expected per the requirements. Same pattern already used by WhatsApp buttons, so behavior is consistent.",
+    "ContactGate.jsx: revealed state is per-instance (per card) via useState. If the user reloads the page the gate re-appears — this is the intended behavior for a commission gate (no client-side bypass persistence). Server does not track paid state, which is fine for MVP because payment verification is manual via UPI.",
+    "The gate exposes Siyaram company Call/WA (8959871787) inside the pre-payment panel — so a savvy user could contact Siyaram directly without paying commission. This is documented in the requirements as intentional ('so user can verify before/after paying'), but worth flagging as a product-design trade-off in case the business wants to restrict company contact too in a future iteration.",
+    "No leak: truck-call-{id}/truck-whatsapp-{id} elements are NOT present in the DOM until reveal is clicked — verified 0 matches pre-reveal. So the driver's direct contact is genuinely gated, not just visually hidden."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (26/26 pytest)", "frontend": "100% (gate rendering, UPI href shape, window.open capture, clipboard copy, reveal flow, load-card parity — all passed)"},
+  "test_credentials": "admin@siyaram.local / Siyaram@2026#JBP — not needed for this iteration (gate is public, no admin flow touched).",
+  "seed_data_creation": "None. Existing TEST_ trucks/loads from prior iterations provided 17 truck cards and 15 load cards for coverage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "ContactGate hides truck-call-{id}/truck-whatsapp-{id} (and load-call-{id}/load-whatsapp-{id}) behind a reveal button. Any future test that selects those data-testids on /listings MUST first click the corresponding -reveal-btn (data-testid=`truck-gate-{id}-reveal-btn` or `load-gate-{id}-reveal-btn`) — otherwise the selectors will not match. UPI URL scheme is 'upi://pay?pa=vicky.sondhiya%40ybl&pn=Siyaram+Transport&cu=INR' with no am= param. To verify the pay button opens correctly without triggering a real navigation, monkey-patch window.open before clicking (openWa() calls window.open, not location.href). Clipboard permission must be granted on the browser context for -copy-upi assertions to work. All backend tests remain 26/26 passing.",
+  "rca of the issue": "N/A — no bugs found. Implementation matches all 11 acceptance criteria in the review request."
+}

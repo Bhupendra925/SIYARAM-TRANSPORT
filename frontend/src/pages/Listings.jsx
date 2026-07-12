@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Phone, MessageCircle, Truck as TruckIcon, Package, MapPin, Calendar, Ruler, Weight, Search, Filter, X, LifeBuoy } from "lucide-react";
-import { waLink, openWa, truckInquiryMessage, loadInquiryMessage } from "@/lib/wa";
+import { Truck as TruckIcon, Package, MapPin, Calendar, Ruler, Weight, Search, Filter, X, LifeBuoy } from "lucide-react";
+import { waLink, truckInquiryMessage, loadInquiryMessage } from "@/lib/wa";
 import { useListings } from "@/hooks/useListings";
 import BreakdownAssist from "@/components/BreakdownAssist";
+import ContactGate from "@/components/ContactGate";
 
 const TRUCK_TYPES = ["All", "Open Body", "Container", "Trailer", "Tanker", "Other"];
 
@@ -28,14 +29,13 @@ function TruckCard({ t }) {
 
       {t.notes && <div className="text-xs text-gray-600 bg-gray-50 rounded-md p-2 border border-gray-100">{t.notes}</div>}
 
-      <div className="grid grid-cols-2 gap-3 pt-1">
-        <a href={`tel:${t.mobile}`} className="st-btn-call" data-testid={`truck-call-${t.id}`}>
-          <Phone size={18} /> Call
-        </a>
-        <a href={wa} onClick={openWa(wa)} target="_blank" rel="noopener noreferrer" className="st-btn-whatsapp" data-testid={`truck-whatsapp-${t.id}`}>
-          <MessageCircle size={18} /> WhatsApp
-        </a>
-      </div>
+      <ContactGate
+        contactNumber={t.mobile}
+        contactWhatsAppUrl={wa}
+        contactCallTestId={`truck-call-${t.id}`}
+        contactWhatsAppTestId={`truck-whatsapp-${t.id}`}
+        gatePrefix={`truck-gate-${t.id}`}
+      />
 
       <button
         type="button"
@@ -73,14 +73,13 @@ function LoadCard({ l }) {
 
       {l.notes && <div className="text-xs text-gray-600 bg-gray-50 rounded-md p-2 border border-gray-100">{l.notes}</div>}
 
-      <div className="grid grid-cols-2 gap-3 pt-1">
-        <a href={`tel:${l.contact_number}`} className="st-btn-call" data-testid={`load-call-${l.id}`}>
-          <Phone size={18} /> Call
-        </a>
-        <a href={wa} onClick={openWa(wa)} target="_blank" rel="noopener noreferrer" className="st-btn-whatsapp" data-testid={`load-whatsapp-${l.id}`}>
-          <MessageCircle size={18} /> WhatsApp
-        </a>
-      </div>
+      <ContactGate
+        contactNumber={l.contact_number}
+        contactWhatsAppUrl={wa}
+        contactCallTestId={`load-call-${l.id}`}
+        contactWhatsAppTestId={`load-whatsapp-${l.id}`}
+        gatePrefix={`load-gate-${l.id}`}
+      />
     </div>
   );
 }
