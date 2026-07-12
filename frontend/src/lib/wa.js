@@ -1,4 +1,6 @@
 // WhatsApp helpers for SIYARAM TRANSPORT
+import { logError } from "@/lib/logger";
+
 export const COMPANY_WA_NUMBER = "918959871787"; // international format, no +
 export const COMPANY_PHONE = "8959871787";
 export const COMPANY_EMAIL = "vickysondhiya075@gmail.com";
@@ -20,8 +22,7 @@ export function openWa(url) {
       const w = window.open(url, "_blank", "noopener,noreferrer");
       if (w) return;
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error("openWa: window.open failed", err);
+      logError("openWa: window.open failed", err);
     }
     // Fallback: break out of iframe to the top window
     try {
@@ -30,8 +31,7 @@ export function openWa(url) {
         return;
       }
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.error("openWa: window.top navigation failed", err);
+      logError("openWa: window.top navigation failed", err);
     }
     window.location.href = url;
   };

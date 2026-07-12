@@ -21,12 +21,15 @@ function makeDevServerV5Compatible(devServerConfig) {
     ...compatibleConfig
   } = devServerConfig;
 
-  compatibleConfig.server =
-    typeof https === "object"
-      ? { type: "https", options: https }
-      : https
-        ? "https"
-        : "http";
+  let server;
+  if (typeof https === "object") {
+    server = { type: "https", options: https };
+  } else if (https) {
+    server = "https";
+  } else {
+    server = "http";
+  }
+  compatibleConfig.server = server;
   compatibleConfig.headers = {
     ...compatibleConfig.headers,
     "Cross-Origin-Resource-Policy": "same-origin",

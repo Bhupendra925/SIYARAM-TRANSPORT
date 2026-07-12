@@ -1,4 +1,5 @@
 import axios from "axios";
+import { logError } from "@/lib/logger";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND_URL}/api`;
@@ -19,8 +20,7 @@ api.interceptors.response.use(
       try {
         window.dispatchEvent(new Event("st-admin-unauthorized"));
       } catch (e) {
-        // eslint-disable-next-line no-console
-        console.error("Failed to dispatch admin unauthorized event", e);
+        logError("Failed to dispatch admin unauthorized event", e);
       }
     }
     return Promise.reject(err);

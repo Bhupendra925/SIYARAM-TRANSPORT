@@ -1,66 +1,22 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LogOut, KeyRound, CheckCircle2, XCircle, Trash2, PackageCheck, Gift, RefreshCw, Truck as TruckIcon, Package, Bell, X, Users } from "lucide-react";
+import { LogOut, KeyRound, CheckCircle2, XCircle, Trash2, PackageCheck, Gift, RefreshCw, Truck as TruckIcon, Package, Bell, Users } from "lucide-react";
 import { api } from "@/lib/api";
+import { logError } from "@/lib/logger";
+import ChangePasswordDialog from "@/components/ChangePasswordDialog";
+
+function statusChipClass(status) {
+  if (status === "approved") return "st-chip-green";
+  if (status === "rejected") return "st-chip-orange";
+  return "st-chip-blue";
+}
 
 function StatCard({ label, value, testId, accent }) {
   return (
     <div className="st-card" data-testid={testId}>
       <div className="text-xs uppercase tracking-widest opacity-70">{label}</div>
       <div className="heading text-3xl font-extrabold mt-1" style={{ color: accent || "#0C447C" }}>{value}</div>
-    </div>
-  );
-}
-
-function ChangePasswordDialog({ open, onClose }) {
-  const [oldPassword, setOld] = useState("");
-  const [newPassword, setNew] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const submit = async (e) => {
-    e.preventDefault();
-    if (newPassword !== confirm) {
-      toast.error("Passwords do not match");
-      return;
-    }
-    setLoading(true);
-    try {
-      await api.post("/auth/change-password", { old_password: oldPassword, new_password: newPassword });
-      toast.success("Password updated");
-      onClose();
-    } catch (err) {
-      toast.error(err?.response?.data?.detail || "Update failed");
-    } finally { setLoading(false); }
-  };
-
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose} data-testid="change-password-dialog">
-      <div className="st-card w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between">
-          <div className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>Change Password</div>
-          <button onClick={onClose} data-testid="close-change-password"><X size={20} /></button>
-        </div>
-        <form onSubmit={submit} className="mt-4 grid gap-3">
-          <div>
-            <label className="st-label">Old Password</label>
-            <input type="password" className="st-input" value={oldPassword} onChange={(e) => setOld(e.target.value)} data-testid="input-old-password" />
-          </div>
-          <div>
-            <label className="st-label">New Password</label>
-            <input type="password" className="st-input" value={newPassword} onChange={(e) => setNew(e.target.value)} data-testid="input-new-password" />
-          </div>
-          <div>
-            <label className="st-label">Confirm New Password</label>
-            <input type="password" className="st-input" value={confirm} onChange={(e) => setConfirm(e.target.value)} data-testid="input-confirm-password" />
-          </div>
-          <button disabled={loading} className="st-btn-primary" data-testid="submit-change-password">
-            {loading ? "Saving..." : "Update Password"}
-          </button>
-        </form>
-      </div>
     </div>
   );
 }
@@ -118,8 +74,7 @@ export default function Admin() {
     try {
       await api.post("/auth/logout");
     } catch (e) {
-      // eslint-disable-next-line no-console
-      console.error("Logout call failed, clearing local state anyway", e);
+      logError("Logout call failed, clearing local state anyway", e);
     }
     localStorage.removeItem("st_admin_email");
     navigate("/admin/login");
@@ -254,7 +209,7 @@ export default function Admin() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>{t.truck_number}</span>
                     <span className="st-chip st-chip-orange">{t.truck_type}</span>
-                    <span className={`st-chip ${t.status === 'approved' ? 'st-chip-green' : t.status === 'rejected' ? 'st-chip-orange' : 'st-chip-blue'}`}>{t.status}</span>
+                    <span className={`st-chip ${statusChipClass(t.status)}`}>{t.status}</span>
                     {d && d.trips_completed >= 6 && <span className="st-chip st-chip-green"><Gift size={12} /> Eligible</span>}
                   </div>
                   <div className="text-sm text-gray-700 mt-1">
@@ -300,7 +255,7 @@ export default function Admin() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>{l.goods_type}</span>
                   <span className="st-chip st-chip-orange">{l.truck_type_required}</span>
-                  <span className={`st-chip ${l.status === 'approved' ? 'st-chip-green' : l.status === 'rejected' ? 'st-chip-orange' : 'st-chip-blue'}`}>{l.status}</span>
+                  <span className={`st-chip ${statusChipClass(l.status)}`}>{l.status}</span>
                 </div>
                 <div className="text-sm text-gray-700 mt-1">{l.weight_quantity} • {l.pickup_location} → {l.drop_location} • Pickup {l.pickup_date}</div>
                 <div className="text-xs text-gray-500 mt-1">Contact: {l.contact_number}{l.rate ? ` • Rate: ${l.rate}` : ""}</div>

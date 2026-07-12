@@ -284,28 +284,53 @@ class TestAdminLoads:
 
 # ---------- Driver Loyalty ----------
 class TestDriverLoyalty:
-    def test_loyalty_end_to_end(self, auth_session):
-        mobile = f"9{uuid.uuid4().int % 10**9:09d}"
+    """Loyalty flow split into focused steps to keep individual test complexity low."""
+
+    @staticmethod
+    def _new_mobile() -> str:
+        return f"9{uuid.uuid4().int % 10**9:09d}"
+
+    @staticmethod
+    def _complete_trip(session, mobile, name="TEST LOYAL"):
+        r = session.post(f"{API}/admin/trips/complete", json={"mobile": mobile, "driver_name": name})
+        assert r.status_code == 200
+        return r.json()
+
+    def _register_six_trips(self, auth_session, mobile):
         last = None
         for i in range(1, 7):
-            r = auth_session.post(f"{API}/admin/trips/complete",
-                                  json={"mobile": mobile, "driver_name": "TEST LOYAL"})
-            assert r.status_code == 200
-            last = r.json()
+            last = self._complete_trip(auth_session, mobile)
             assert last["trips_completed"] == i
-        assert last["eligible_for_gift"] is True
-        r = auth_session.get(f"{API}/admin/drivers")
-        assert r.status_code == 200
-        driver = next((d for d in r.json()["drivers"] if d["mobile"] == mobile), None)
+        return last
+
+    def test_six_trips_marks_driver_eligible(self, auth_session):
+        mobile = self._new_mobile()
+        last = self._register_six_trips(auth_session, mobile)
+        assert last["eligible_for_gift"] == True  # noqa: E712 — explicit True check for API contract
+
+    def test_driver_appears_in_lists(self, auth_session):
+        mobile = self._new_mobile()
+        self._register_six_trips(auth_session, mobile)
+
+        all_drivers = auth_session.get(f"{API}/admin/drivers").json()["drivers"]
+        driver = next((d for d in all_drivers if d["mobile"] == mobile), None)
         assert driver is not None and driver["trips_completed"] == 6
-        r = auth_session.get(f"{API}/admin/drivers/eligible")
-        assert any(d["mobile"] == mobile for d in r.json()["drivers"])
+
+        eligible = auth_session.get(f"{API}/admin/drivers/eligible").json()["drivers"]
+        assert any(d["mobile"] == mobile for d in eligible)
+
+    def test_reset_clears_counter_and_records_gift(self, auth_session):
+        mobile = self._new_mobile()
+        self._register_six_trips(auth_session, mobile)
+
         r = auth_session.post(f"{API}/admin/drivers/{mobile}/reset")
         assert r.status_code == 200
-        d = r.json()
-        assert d["trips_completed"] == 0 and d["gifts_given"] == 1
-        r = auth_session.get(f"{API}/admin/drivers/eligible")
-        assert not any(dd["mobile"] == mobile for dd in r.json()["drivers"])
+        payload = r.json()
+        assert payload["trips_completed"] == 0
+        assert payload["gifts_given"] == 1
+
+        eligible = auth_session.get(f"{API}/admin/drivers/eligible").json()["drivers"]
+        assert not any(dd["mobile"] == mobile for dd in eligible)
 
 
 # ---------- Auto-Driver on Truck POST ----------
