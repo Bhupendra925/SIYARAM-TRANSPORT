@@ -47,7 +47,7 @@ function TruckCard({ t }) {
         <LifeBuoy size={14} /> {assistOpen ? "Hide" : "Need help? Roadside assistance"}
       </button>
       {assistOpen && (
-        <BreakdownAssist location={t.current_location} compact testIdPrefix={`truck-assist-${t.id}`} />
+        <BreakdownAssist location={t.current_location} testIdPrefix={`truck-assist-${t.id}`} />
       )}
     </div>
   );
