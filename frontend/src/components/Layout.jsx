@@ -8,6 +8,7 @@ const navItems = [
   { to: "/register-truck", label: "Register Truck", hi: "ट्रक रजिस्टर" },
   { to: "/post-load", label: "Post Load", hi: "माल दें" },
   { to: "/listings", label: "Listings", hi: "लिस्टिंग" },
+  { to: "/rate-calculator", label: "Rate", hi: "भाड़ा" },
   { to: "/contact", label: "Contact", hi: "संपर्क" },
 ];
 

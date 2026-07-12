@@ -10,6 +10,27 @@ export function waLink(number, text) {
   return `https://wa.me/${num}?text=${encoded}`;
 }
 
+// Force-open a WhatsApp link in a real top-level tab so it doesn't get
+// blocked when the app is rendered inside a preview iframe (api.whatsapp.com
+// returns X-Frame-Options: DENY which prevents iframe navigation).
+export function openWa(url) {
+  return (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    try {
+      const w = window.open(url, "_blank", "noopener,noreferrer");
+      if (w) return;
+    } catch (_) {}
+    // Fallback: break out of iframe to the top window
+    try {
+      if (window.top && window.top !== window) {
+        window.top.location.href = url;
+        return;
+      }
+    } catch (_) {}
+    window.location.href = url;
+  };
+}
+
 export function truckWaMessage(t) {
   return (
     `*SIYARAM TRANSPORT — New Truck Registration*\n\n` +

@@ -1,8 +1,9 @@
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
-import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_WA_NUMBER, waLink } from "@/lib/wa";
+import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_WA_NUMBER, waLink, openWa } from "@/lib/wa";
 
 export default function Contact() {
-  const wa = waLink(COMPANY_WA_NUMBER, "Hi Siyaram Transport, I want to know more about your services.");
+  const waMsg = "Hi Siyaram Transport, I want to know more about your services.";
+  const wa = waLink(COMPANY_WA_NUMBER, waMsg);
   return (
     <div className="st-container py-8 sm:py-12" data-testid="contact-page">
       <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Contact Us</h1>

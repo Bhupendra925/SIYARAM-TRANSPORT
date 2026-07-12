@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { Phone, MessageCircle, Truck as TruckIcon, Package, MapPin, Calendar, Ruler, Weight, Search, Filter, X } from "lucide-react";
+import { Phone, MessageCircle, Truck as TruckIcon, Package, MapPin, Calendar, Ruler, Weight, Search, Filter, X, LifeBuoy } from "lucide-react";
 import { api } from "@/lib/api";
-import { waLink, truckInquiryMessage, loadInquiryMessage } from "@/lib/wa";
+import { waLink, openWa, truckInquiryMessage, loadInquiryMessage } from "@/lib/wa";
+import BreakdownAssist from "@/components/BreakdownAssist";
 
 const TRUCK_TYPES = ["All", "Open Body", "Container", "Trailer", "Tanker", "Other"];
 
 function TruckCard({ t }) {
   const wa = waLink(t.mobile, truckInquiryMessage(t));
+  const [assistOpen, setAssistOpen] = useState(false);
   return (
     <div className="st-card flex flex-col gap-3" data-testid={`truck-card-${t.id}`}>
       <div className="flex items-start justify-between gap-3">
@@ -30,10 +32,23 @@ function TruckCard({ t }) {
         <a href={`tel:${t.mobile}`} className="st-btn-call" data-testid={`truck-call-${t.id}`}>
           <Phone size={18} /> Call
         </a>
-        <a href={wa} target="_blank" rel="noreferrer" className="st-btn-whatsapp" data-testid={`truck-whatsapp-${t.id}`}>
+        <a href={wa} onClick={openWa(wa)} target="_blank" rel="noopener noreferrer" className="st-btn-whatsapp" data-testid={`truck-whatsapp-${t.id}`}>
           <MessageCircle size={18} /> WhatsApp
         </a>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setAssistOpen((v) => !v)}
+        className="inline-flex items-center justify-center gap-2 h-10 rounded-md text-xs font-bold uppercase tracking-wider"
+        style={{ backgroundColor: "#FFF7F2", color: "#E85D25", border: "1px dashed #FBD5C6" }}
+        data-testid={`truck-assist-toggle-${t.id}`}
+      >
+        <LifeBuoy size={14} /> {assistOpen ? "Hide" : "Need help? Roadside assistance"}
+      </button>
+      {assistOpen && (
+        <BreakdownAssist location={t.current_location} compact testIdPrefix={`truck-assist-${t.id}`} />
+      )}
     </div>
   );
 }
@@ -62,7 +77,7 @@ function LoadCard({ l }) {
         <a href={`tel:${l.contact_number}`} className="st-btn-call" data-testid={`load-call-${l.id}`}>
           <Phone size={18} /> Call
         </a>
-        <a href={wa} target="_blank" rel="noreferrer" className="st-btn-whatsapp" data-testid={`load-whatsapp-${l.id}`}>
+        <a href={wa} onClick={openWa(wa)} target="_blank" rel="noopener noreferrer" className="st-btn-whatsapp" data-testid={`load-whatsapp-${l.id}`}>
           <MessageCircle size={18} /> WhatsApp
         </a>
       </div>

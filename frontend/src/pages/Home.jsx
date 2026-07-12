@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
-import { Truck, Search, Package, ShieldCheck, MapPin, Phone, MessageCircle, ArrowRight } from "lucide-react";
-import { COMPANY_ADDRESS, COMPANY_PHONE, COMPANY_WA_NUMBER, waLink } from "@/lib/wa";
+import { Truck, Search, Package, ShieldCheck, MapPin, Phone, MessageCircle, ArrowRight, Calculator } from "lucide-react";
+import { COMPANY_ADDRESS, COMPANY_PHONE, COMPANY_WA_NUMBER, waLink, openWa } from "@/lib/wa";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import GallerySection from "@/components/GallerySection";
+import BranchesSection from "@/components/BranchesSection";
 
 const HERO_IMG =
   "https://images.pexels.com/photos/5774277/pexels-photo-5774277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
@@ -59,7 +62,7 @@ export default function Home() {
               <a href={`tel:${COMPANY_PHONE}`} className="inline-flex items-center gap-2 h-11 px-4 rounded-md bg-white/10 hover:bg-white/20 border border-white/20" data-testid="hero-call-btn">
                 <Phone size={16} /> Call {COMPANY_PHONE}
               </a>
-              <a href={waLink(COMPANY_WA_NUMBER, "Hi Siyaram Transport, mujhe transport service ke baare mein baat karni hai.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold text-white" style={{ backgroundColor: "#25D366" }} data-testid="hero-whatsapp-btn">
+              <a href={waLink(COMPANY_WA_NUMBER, "Hi Siyaram Transport, mujhe transport service ke baare mein baat karni hai.")} onClick={openWa(waLink(COMPANY_WA_NUMBER, "Hi Siyaram Transport, mujhe transport service ke baare mein baat karni hai."))} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold text-white" style={{ backgroundColor: "#25D366" }} data-testid="hero-whatsapp-btn">
                 <MessageCircle size={16} /> WhatsApp us
               </a>
             </div>
@@ -102,6 +105,29 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* RATE CALCULATOR TEASER */}
+      <section className="st-container py-4">
+        <Link to="/rate-calculator" className="st-card flex flex-col md:flex-row md:items-center gap-4 hover:shadow-md transition-shadow" data-testid="rate-teaser">
+          <div className="w-12 h-12 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#E85D25" }}>
+            <Calculator size={22} />
+          </div>
+          <div className="flex-1">
+            <div className="heading text-xl font-bold uppercase" style={{ color: "#0C447C" }}>Estimate your freight in 10 seconds</div>
+            <div className="text-sm text-gray-600">Enter distance and weight — see typical rate range for Indian trucking market.</div>
+          </div>
+          <div className="inline-flex items-center gap-1 font-bold uppercase text-sm" style={{ color: "#E85D25" }}>Open Calculator <ArrowRight size={16} /></div>
+        </Link>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <TestimonialsSection />
+
+      {/* GALLERY */}
+      <GallerySection />
+
+      {/* BRANCHES */}
+      <BranchesSection />
 
       {/* BOTTOM CTA */}
       <section className="st-container pb-16">

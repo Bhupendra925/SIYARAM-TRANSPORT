@@ -1,6 +1,7 @@
 import { useLocation, Link, Navigate } from "react-router-dom";
 import { CheckCircle2, MessageCircle, Home, ListChecks } from "lucide-react";
-import { COMPANY_WA_NUMBER, waLink, truckWaMessage, loadWaMessage } from "@/lib/wa";
+import { COMPANY_WA_NUMBER, waLink, openWa, truckWaMessage, loadWaMessage } from "@/lib/wa";
+import BreakdownAssist from "@/components/BreakdownAssist";
 
 export default function Confirmation() {
   const { state } = useLocation();
@@ -34,8 +35,9 @@ export default function Confirmation() {
 
         <a
           href={wa}
+          onClick={openWa(wa)}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="st-btn-whatsapp mt-6"
           data-testid="send-whatsapp-btn"
         >
@@ -50,6 +52,11 @@ export default function Confirmation() {
             <ListChecks size={18} /> View Listings
           </Link>
         </div>
+      </div>
+
+      {/* Breakdown / Roadside Assistance */}
+      <div className="max-w-2xl mx-auto mt-6" data-testid="confirmation-assist">
+        <BreakdownAssist location={isTruck ? item.current_location : item.pickup_location} testIdPrefix="confirm-assist" />
       </div>
     </div>
   );
