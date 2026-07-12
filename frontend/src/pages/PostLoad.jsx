@@ -65,16 +65,16 @@ export default function PostLoad() {
 
   return (
     <div className="st-container py-8 sm:py-12" data-testid="post-load-page">
-      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-semibold mb-4" style={{ color: "#0C447C" }} data-testid="back-btn">
+      <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-semibold mb-4" style={{ color: "#0F6E6E" }} data-testid="back-btn">
         <ArrowLeft size={16} /> Back
       </button>
 
       <div className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#E85D25" }}>
+        <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#F5A623" }}>
           <Package size={22} />
         </div>
         <div>
-          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Post Your Load</h1>
+          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Post Your Load</h1>
           <p className="text-sm uppercase tracking-widest opacity-70">अपना माल दें</p>
         </div>
       </div>

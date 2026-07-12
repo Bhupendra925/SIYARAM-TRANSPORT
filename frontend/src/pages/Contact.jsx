@@ -6,50 +6,50 @@ export default function Contact() {
   const wa = waLink(COMPANY_WA_NUMBER, waMsg);
   return (
     <div className="st-container py-8 sm:py-12" data-testid="contact-page">
-      <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Contact Us</h1>
+      <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Contact Us</h1>
       <p className="text-sm uppercase tracking-widest opacity-70">हमसे संपर्क करें</p>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <div className="st-card space-y-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#0C447C" }}>
+            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#0F6E6E" }}>
               <MapPin size={18} />
             </div>
             <div>
               <div className="heading uppercase text-sm tracking-widest opacity-70">Office Address</div>
-              <div className="font-semibold text-lg" style={{ color: "#0C447C" }}>Siyaram Transport</div>
+              <div className="font-semibold text-lg" style={{ color: "#0F6E6E" }}>Siyaram Transport</div>
               <div className="text-gray-700" data-testid="contact-address">{COMPANY_ADDRESS}</div>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#E85D25" }}>
+            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#F5A623" }}>
               <Phone size={18} />
             </div>
             <div>
               <div className="heading uppercase text-sm tracking-widest opacity-70">Phone</div>
-              <a href={`tel:${COMPANY_PHONE}`} className="font-semibold text-lg hover:underline" style={{ color: "#0C447C" }} data-testid="contact-phone">{COMPANY_PHONE}</a>
+              <a href={`tel:${COMPANY_PHONE}`} className="font-semibold text-lg hover:underline" style={{ color: "#0F6E6E" }} data-testid="contact-phone">{COMPANY_PHONE}</a>
               <div className="text-sm text-gray-600">Tap to call directly</div>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#0C447C" }}>
+            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#0F6E6E" }}>
               <Mail size={18} />
             </div>
             <div>
               <div className="heading uppercase text-sm tracking-widest opacity-70">Email</div>
-              <a href={`mailto:${COMPANY_EMAIL}`} className="font-semibold text-lg hover:underline break-all" style={{ color: "#0C447C" }} data-testid="contact-email">{COMPANY_EMAIL}</a>
+              <a href={`mailto:${COMPANY_EMAIL}`} className="font-semibold text-lg hover:underline break-all" style={{ color: "#0F6E6E" }} data-testid="contact-email">{COMPANY_EMAIL}</a>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#E85D25" }}>
+            <div className="w-10 h-10 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#F5A623" }}>
               <Clock size={18} />
             </div>
             <div>
               <div className="heading uppercase text-sm tracking-widest opacity-70">Hours</div>
-              <div className="font-semibold" style={{ color: "#0C447C" }}>Mon – Sun, 8 AM – 10 PM</div>
+              <div className="font-semibold" style={{ color: "#0F6E6E" }}>Mon – Sun, 8 AM – 10 PM</div>
               <div className="text-sm text-gray-600">Emergency dispatch anytime on WhatsApp.</div>
             </div>
           </div>

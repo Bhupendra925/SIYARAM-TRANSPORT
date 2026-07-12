@@ -18,7 +18,7 @@ export default function Confirmation() {
         <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: "#DCFCE7" }}>
           <CheckCircle2 size={40} style={{ color: "#16A34A" }} />
         </div>
-        <h1 className="heading mt-4 text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>
+        <h1 className="heading mt-4 text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>
           {isTruck ? "Truck Registered!" : "Load Posted!"}
         </h1>
         <p className="text-sm uppercase tracking-widest opacity-70 mt-1">

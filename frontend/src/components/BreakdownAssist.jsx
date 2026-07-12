@@ -11,7 +11,7 @@ export default function BreakdownAssist({ location, compact = false, testIdPrefi
   const sUrl = swiggyUrl(location);
 
   return (
-    <div className="rounded-xl border-2 overflow-hidden" style={{ borderColor: "#FBD5C6", backgroundColor: "#FFF7F2" }} data-testid={`${testIdPrefix}-widget`}>
+    <div className="rounded-xl border-2 overflow-hidden" style={{ borderColor: "#FCE8B6", backgroundColor: "#FFF8E8" }} data-testid={`${testIdPrefix}-widget`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -19,11 +19,11 @@ export default function BreakdownAssist({ location, compact = false, testIdPrefi
         data-testid={`${testIdPrefix}-toggle`}
       >
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#E85D25" }}>
+          <div className="w-9 h-9 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#F5A623" }}>
             <AlertTriangle size={18} />
           </div>
           <div className="leading-tight">
-            <div className="heading text-base font-bold uppercase" style={{ color: "#0C447C" }}>Need help? Truck broken down?</div>
+            <div className="heading text-base font-bold uppercase" style={{ color: "#0F6E6E" }}>Need help? Truck broken down?</div>
             <div className="text-[11px] uppercase tracking-widest opacity-70">रास्ते में सहायता — Roadside assistance</div>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function BreakdownAssist({ location, compact = false, testIdPrefi
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-12 rounded-lg font-bold text-white"
-            style={{ backgroundColor: "#0C447C" }}
+            style={{ backgroundColor: "#0F6E6E" }}
             data-testid={`${testIdPrefix}-find-mechanic`}
           >
             <MapPin size={18} /> Find Nearby Mechanic
@@ -49,7 +49,7 @@ export default function BreakdownAssist({ location, compact = false, testIdPrefi
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-12 rounded-lg font-bold"
-            style={{ backgroundColor: "white", color: "#0C447C", border: "2px solid #0C447C" }}
+            style={{ backgroundColor: "white", color: "#0F6E6E", border: "2px solid #0F6E6E" }}
             data-testid={`${testIdPrefix}-find-repair`}
           >
             <Wrench size={18} /> Truck Repair Shops
@@ -78,7 +78,7 @@ export default function BreakdownAssist({ location, compact = false, testIdPrefi
           </a>
           {location && (
             <div className="sm:col-span-2 text-xs text-gray-600" data-testid={`${testIdPrefix}-location-note`}>
-              Location used: <span className="font-semibold" style={{ color: "#0C447C" }}>{location}</span>
+              Location used: <span className="font-semibold" style={{ color: "#0F6E6E" }}>{location}</span>
             </div>
           )}
         </div>

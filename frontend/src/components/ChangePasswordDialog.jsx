@@ -32,7 +32,7 @@ export default function ChangePasswordDialog({ open, onClose }) {
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={onClose} data-testid="change-password-dialog">
       <div className="st-card w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <div className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>Change Password</div>
+          <div className="heading text-lg font-bold uppercase" style={{ color: "#0F6E6E" }}>Change Password</div>
           <button onClick={onClose} data-testid="close-change-password"><X size={20} /></button>
         </div>
         <form onSubmit={submit} className="mt-4 grid gap-3">

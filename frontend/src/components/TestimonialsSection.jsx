@@ -35,7 +35,7 @@ function Stars({ n }) {
   return (
     <div className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} size={14} fill={i <= n ? "#E85D25" : "none"} stroke="#E85D25" />
+        <Star key={i} size={14} fill={i <= n ? "#F5A623" : "none"} stroke="#F5A623" />
       ))}
     </div>
   );
@@ -46,12 +46,12 @@ export default function TestimonialsSection() {
     <section className="st-container py-16" data-testid="testimonials-section">
       <div className="flex items-end justify-between flex-wrap gap-3">
         <div>
-          <h2 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>What Drivers &amp; Shippers Say</h2>
+          <h2 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>What Drivers &amp; Shippers Say</h2>
           <p className="text-sm uppercase tracking-widest opacity-70">भरोसे की आवाज़ — Real feedback from our network</p>
         </div>
         <div className="inline-flex items-center gap-2 text-sm">
           <Stars n={5} />
-          <span className="font-bold" style={{ color: "#0C447C" }}>4.8 / 5</span>
+          <span className="font-bold" style={{ color: "#0F6E6E" }}>4.8 / 5</span>
           <span className="text-gray-500">• 200+ reviews</span>
         </div>
       </div>
@@ -61,11 +61,11 @@ export default function TestimonialsSection() {
           <div key={t.id} className="st-card flex flex-col gap-3" data-testid={`testimonial-card-${t.id}`}>
             <div className="flex items-center justify-between">
               <Stars n={t.stars} />
-              <Quote size={18} style={{ color: "#E85D25" }} />
+              <Quote size={18} style={{ color: "#F5A623" }} />
             </div>
             <p className="text-[15px] text-gray-800 leading-relaxed">"{t.text}"</p>
             <div className="mt-auto pt-3 border-t border-gray-100">
-              <div className="font-bold" style={{ color: "#0C447C" }}>{t.name}</div>
+              <div className="font-bold" style={{ color: "#0F6E6E" }}>{t.name}</div>
               <div className="text-xs uppercase tracking-widest opacity-70">{t.role}</div>
             </div>
           </div>

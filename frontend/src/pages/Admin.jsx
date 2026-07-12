@@ -16,7 +16,7 @@ function StatCard({ label, value, testId, accent }) {
   return (
     <div className="st-card" data-testid={testId}>
       <div className="text-xs uppercase tracking-widest opacity-70">{label}</div>
-      <div className="heading text-3xl font-extrabold mt-1" style={{ color: accent || "#0C447C" }}>{value}</div>
+      <div className="heading text-3xl font-extrabold mt-1" style={{ color: accent || "#0F6E6E" }}>{value}</div>
     </div>
   );
 }
@@ -145,24 +145,24 @@ export default function Admin() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Admin Dashboard</h1>
+          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Admin Dashboard</h1>
           <p className="text-xs uppercase tracking-widest opacity-70">Signed in as {me.email}</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative">
-            <button className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold bg-white" style={{ color: "#0C447C", border: "2px solid #0C447C" }} data-testid="notifications-btn">
+            <button className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold bg-white" style={{ color: "#0F6E6E", border: "2px solid #0F6E6E" }} data-testid="notifications-btn">
               <Bell size={16} /> Alerts
               {pendingBadge > 0 && (
-                <span className="ml-1 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full text-white text-xs font-bold" style={{ backgroundColor: "#E85D25" }} data-testid="notification-badge">
+                <span className="ml-1 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full text-white text-xs font-bold" style={{ backgroundColor: "#F5A623" }} data-testid="notification-badge">
                   {pendingBadge}
                 </span>
               )}
             </button>
           </div>
-          <button onClick={() => setPwOpen(true)} className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold bg-white" style={{ color: "#0C447C", border: "2px solid #0C447C" }} data-testid="change-password-btn">
+          <button onClick={() => setPwOpen(true)} className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold bg-white" style={{ color: "#0F6E6E", border: "2px solid #0F6E6E" }} data-testid="change-password-btn">
             <KeyRound size={16} /> Change Password
           </button>
-          <button onClick={logout} className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold text-white" style={{ backgroundColor: "#E85D25" }} data-testid="logout-btn">
+          <button onClick={logout} className="inline-flex items-center gap-2 h-11 px-4 rounded-md font-semibold text-white" style={{ backgroundColor: "#F5A623" }} data-testid="logout-btn">
             <LogOut size={16} /> Logout
           </button>
         </div>
@@ -172,7 +172,7 @@ export default function Admin() {
       <div className="mt-6 grid gap-3 grid-cols-2 md:grid-cols-4">
         <StatCard label="Total Trucks" value={stats.trucks || 0} testId="stat-trucks" />
         <StatCard label="Total Loads" value={stats.loads || 0} testId="stat-loads" />
-        <StatCard label="Pending Approvals" value={pendingBadge} testId="stat-pending" accent="#E85D25" />
+        <StatCard label="Pending Approvals" value={pendingBadge} testId="stat-pending" accent="#F5A623" />
         <StatCard label="Gift-Eligible Drivers" value={eligibleDrivers.length} testId="stat-eligible" accent="#16A34A" />
       </div>
 
@@ -186,12 +186,12 @@ export default function Admin() {
         ].map((t) => (
           <button key={t.k} onClick={() => setTab(t.k)} data-testid={`admin-tab-${t.k}`}
             className={`inline-flex items-center gap-2 h-10 px-4 rounded-md font-bold text-sm uppercase`}
-            style={{ backgroundColor: tab === t.k ? "#0C447C" : "white", color: tab === t.k ? "white" : "#0C447C", border: "2px solid #0C447C" }}
+            style={{ backgroundColor: tab === t.k ? "#0F6E6E" : "white", color: tab === t.k ? "white" : "#0F6E6E", border: "2px solid #0F6E6E" }}
           >
             {t.icon} {t.label}
           </button>
         ))}
-        <button onClick={refresh} className="ml-auto inline-flex items-center gap-2 h-10 px-3 rounded-md text-sm font-semibold" style={{ color: "#0C447C" }} data-testid="refresh-btn">
+        <button onClick={refresh} className="ml-auto inline-flex items-center gap-2 h-10 px-3 rounded-md text-sm font-semibold" style={{ color: "#0F6E6E" }} data-testid="refresh-btn">
           <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
         </button>
       </div>
@@ -207,7 +207,7 @@ export default function Admin() {
               <div key={t.id} className="st-card flex flex-col md:flex-row md:items-center gap-4" data-testid={`admin-truck-row-${t.id}`}>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>{t.truck_number}</span>
+                    <span className="heading text-lg font-bold uppercase" style={{ color: "#0F6E6E" }}>{t.truck_number}</span>
                     <span className="st-chip st-chip-orange">{t.truck_type}</span>
                     <span className={`st-chip ${statusChipClass(t.status)}`}>{t.status}</span>
                     {d && d.trips_completed >= 6 && <span className="st-chip st-chip-green"><Gift size={12} /> Eligible</span>}
@@ -217,7 +217,7 @@ export default function Admin() {
                   </div>
                   <div className="text-sm text-gray-600">{t.current_location} → {t.preferred_destination} • Available {t.available_from}</div>
                   <div className="text-xs text-gray-500 mt-1">
-                    Trips: <span className="font-semibold" style={{ color: "#0C447C" }}>{d ? d.trips_completed : 0}</span> / 6 • Gifts given: {d ? d.gifts_given : 0}
+                    Trips: <span className="font-semibold" style={{ color: "#0F6E6E" }}>{d ? d.trips_completed : 0}</span> / 6 • Gifts given: {d ? d.gifts_given : 0}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-2 md:min-w-[280px]">
@@ -227,14 +227,14 @@ export default function Admin() {
                     </button>
                   )}
                   {t.status !== "rejected" && (
-                    <button onClick={() => setTruckStatus(t.id, "rejected")} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#E85D25", border: "2px solid #E85D25", backgroundColor: "white" }} data-testid={`reject-truck-${t.id}`}>
+                    <button onClick={() => setTruckStatus(t.id, "rejected")} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#F5A623", border: "2px solid #F5A623", backgroundColor: "white" }} data-testid={`reject-truck-${t.id}`}>
                       <XCircle size={14} /> Reject
                     </button>
                   )}
-                  <button onClick={() => markTrip(t)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold text-white" style={{ backgroundColor: "#0C447C" }} data-testid={`mark-trip-${t.id}`}>
+                  <button onClick={() => markTrip(t)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold text-white" style={{ backgroundColor: "#0F6E6E" }} data-testid={`mark-trip-${t.id}`}>
                     <PackageCheck size={14} /> Mark Trip
                   </button>
-                  <button onClick={() => deleteTruck(t.id)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#E85D25", border: "2px solid #FBD5C6", backgroundColor: "white" }} data-testid={`delete-truck-${t.id}`}>
+                  <button onClick={() => deleteTruck(t.id)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#F5A623", border: "2px solid #FCE8B6", backgroundColor: "white" }} data-testid={`delete-truck-${t.id}`}>
                     <Trash2 size={14} /> Delete
                   </button>
                 </div>
@@ -253,7 +253,7 @@ export default function Admin() {
             <div key={l.id} className="st-card flex flex-col md:flex-row md:items-center gap-4" data-testid={`admin-load-row-${l.id}`}>
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="heading text-lg font-bold uppercase" style={{ color: "#0C447C" }}>{l.goods_type}</span>
+                  <span className="heading text-lg font-bold uppercase" style={{ color: "#0F6E6E" }}>{l.goods_type}</span>
                   <span className="st-chip st-chip-orange">{l.truck_type_required}</span>
                   <span className={`st-chip ${statusChipClass(l.status)}`}>{l.status}</span>
                 </div>
@@ -267,11 +267,11 @@ export default function Admin() {
                   </button>
                 )}
                 {l.status !== "rejected" && (
-                  <button onClick={() => setLoadStatus(l.id, "rejected")} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#E85D25", border: "2px solid #E85D25", backgroundColor: "white" }} data-testid={`reject-load-${l.id}`}>
+                  <button onClick={() => setLoadStatus(l.id, "rejected")} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#F5A623", border: "2px solid #F5A623", backgroundColor: "white" }} data-testid={`reject-load-${l.id}`}>
                     <XCircle size={14} /> Reject
                   </button>
                 )}
-                <button onClick={() => deleteLoad(l.id)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#E85D25", border: "2px solid #FBD5C6", backgroundColor: "white" }} data-testid={`delete-load-${l.id}`}>
+                <button onClick={() => deleteLoad(l.id)} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold" style={{ color: "#F5A623", border: "2px solid #FCE8B6", backgroundColor: "white" }} data-testid={`delete-load-${l.id}`}>
                   <Trash2 size={14} /> Delete
                 </button>
               </div>
@@ -283,7 +283,7 @@ export default function Admin() {
       {/* Loyalty */}
       {tab === "loyalty" && (
         <div className="mt-4 st-card" data-testid="admin-loyalty-panel">
-          <div className="heading text-lg font-bold uppercase mb-3" style={{ color: "#0C447C" }}>All Drivers</div>
+          <div className="heading text-lg font-bold uppercase mb-3" style={{ color: "#0F6E6E" }}>All Drivers</div>
           {drivers.length === 0 ? (
             <div className="text-center py-8 text-gray-500">No drivers yet.</div>
           ) : (
@@ -291,14 +291,14 @@ export default function Admin() {
               {drivers.map((d) => (
                 <div key={d.mobile} className="flex flex-col sm:flex-row sm:items-center gap-3 py-3 border-b border-gray-100 last:border-0" data-testid={`driver-row-${d.mobile}`}>
                   <div className="flex-1">
-                    <div className="font-bold" style={{ color: "#0C447C" }}>{d.name || "Unnamed"} <span className="text-xs opacity-70 font-normal">• {d.mobile}</span></div>
+                    <div className="font-bold" style={{ color: "#0F6E6E" }}>{d.name || "Unnamed"} <span className="text-xs opacity-70 font-normal">• {d.mobile}</span></div>
                     <div className="text-xs text-gray-600">Trips: <span className="font-semibold">{d.trips_completed}</span> / 6 • Gifts given: {d.gifts_given || 0}</div>
                     <div className="mt-1 w-full h-2 rounded-full bg-gray-100 overflow-hidden">
-                      <div className="h-2" style={{ width: `${Math.min(100, ((d.trips_completed || 0) / 6) * 100)}%`, backgroundColor: (d.trips_completed || 0) >= 6 ? "#16A34A" : "#E85D25" }} />
+                      <div className="h-2" style={{ width: `${Math.min(100, ((d.trips_completed || 0) / 6) * 100)}%`, backgroundColor: (d.trips_completed || 0) >= 6 ? "#16A34A" : "#F5A623" }} />
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <button onClick={() => markTrip({ mobile: d.mobile, driver_name: d.name })} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold text-white" style={{ backgroundColor: "#0C447C" }} data-testid={`loyalty-mark-trip-${d.mobile}`}>
+                    <button onClick={() => markTrip({ mobile: d.mobile, driver_name: d.name })} className="inline-flex items-center justify-center gap-1 h-10 px-3 rounded-md text-sm font-bold text-white" style={{ backgroundColor: "#0F6E6E" }} data-testid={`loyalty-mark-trip-${d.mobile}`}>
                       <PackageCheck size={14} /> +1 Trip
                     </button>
                     {(d.trips_completed || 0) >= 6 && (
@@ -317,7 +317,7 @@ export default function Admin() {
       {/* Gift Eligible */}
       {tab === "gifts" && (
         <div className="mt-4 st-card" data-testid="admin-gifts-panel">
-          <div className="heading text-lg font-bold uppercase mb-1" style={{ color: "#0C447C" }}>Eligible for Free Dress Gift 🎁</div>
+          <div className="heading text-lg font-bold uppercase mb-1" style={{ color: "#0F6E6E" }}>Eligible for Free Dress Gift 🎁</div>
           <div className="text-sm text-gray-600 mb-4">Drivers who have completed 6 or more trips. Give the gift, then click "Gift Given · Reset" to restart their counter.</div>
           {eligibleDrivers.length === 0 ? (
             <div className="text-center py-10 text-gray-500" data-testid="no-eligible">No drivers currently eligible. Encourage more trips!</div>
@@ -326,7 +326,7 @@ export default function Admin() {
               {eligibleDrivers.map((d) => (
                 <div key={d.mobile} className="flex flex-col sm:flex-row sm:items-center gap-3 py-3 border-b border-gray-100 last:border-0" data-testid={`eligible-row-${d.mobile}`}>
                   <div className="flex-1">
-                    <div className="font-bold" style={{ color: "#0C447C" }}>{d.name || "Unnamed"} <span className="text-xs opacity-70 font-normal">• {d.mobile}</span></div>
+                    <div className="font-bold" style={{ color: "#0F6E6E" }}>{d.name || "Unnamed"} <span className="text-xs opacity-70 font-normal">• {d.mobile}</span></div>
                     <div className="text-xs text-gray-600">Trips completed: <span className="font-bold" style={{ color: "#16A34A" }}>{d.trips_completed}</span></div>
                   </div>
                   <button onClick={() => resetDriver(d.mobile)} className="inline-flex items-center justify-center gap-1 h-10 px-4 rounded-md text-sm font-bold text-white" style={{ backgroundColor: "#16A34A" }} data-testid={`gift-reset-${d.mobile}`}>

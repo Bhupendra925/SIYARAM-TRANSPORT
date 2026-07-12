@@ -13,7 +13,7 @@ function TruckCard({ t }) {
     <div className="st-card flex flex-col gap-3" data-testid={`truck-card-${t.id}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="heading text-xl font-bold uppercase" style={{ color: "#0C447C" }}>{t.truck_number}</div>
+          <div className="heading text-xl font-bold uppercase" style={{ color: "#0F6E6E" }}>{t.truck_number}</div>
           <div className="text-xs uppercase tracking-widest opacity-70">{t.driver_name}</div>
         </div>
         <span className="st-chip st-chip-orange"><TruckIcon size={12} /> {t.truck_type}</span>
@@ -22,7 +22,7 @@ function TruckCard({ t }) {
       <div className="grid grid-cols-2 gap-3 text-sm">
         <div className="flex items-center gap-2 text-gray-700"><Ruler size={14} /> {t.truck_length} ft</div>
         <div className="flex items-center gap-2 text-gray-700"><Weight size={14} /> {t.weight_capacity} T</div>
-        <div className="flex items-center gap-2 text-gray-700 col-span-2"><MapPin size={14} /> <span className="font-semibold" style={{ color: "#0C447C" }}>{t.current_location}</span> → <span className="font-semibold" style={{ color: "#E85D25" }}>{t.preferred_destination}</span></div>
+        <div className="flex items-center gap-2 text-gray-700 col-span-2"><MapPin size={14} /> <span className="font-semibold" style={{ color: "#0F6E6E" }}>{t.current_location}</span> → <span className="font-semibold" style={{ color: "#F5A623" }}>{t.preferred_destination}</span></div>
         <div className="flex items-center gap-2 text-gray-700 col-span-2"><Calendar size={14} /> Available from {t.available_from}</div>
       </div>
 
@@ -41,7 +41,7 @@ function TruckCard({ t }) {
         type="button"
         onClick={() => setAssistOpen((v) => !v)}
         className="inline-flex items-center justify-center gap-2 h-10 rounded-md text-xs font-bold uppercase tracking-wider"
-        style={{ backgroundColor: "#FFF7F2", color: "#E85D25", border: "1px dashed #FBD5C6" }}
+        style={{ backgroundColor: "#FFF8E8", color: "#F5A623", border: "1px dashed #FCE8B6" }}
         data-testid={`truck-assist-toggle-${t.id}`}
       >
         <LifeBuoy size={14} /> {assistOpen ? "Hide" : "Need help? Roadside assistance"}
@@ -59,14 +59,14 @@ function LoadCard({ l }) {
     <div className="st-card flex flex-col gap-3" data-testid={`load-card-${l.id}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="heading text-xl font-bold uppercase" style={{ color: "#0C447C" }}>{l.goods_type}</div>
+          <div className="heading text-xl font-bold uppercase" style={{ color: "#0F6E6E" }}>{l.goods_type}</div>
           <div className="text-xs uppercase tracking-widest opacity-70">{l.weight_quantity}</div>
         </div>
         <span className="st-chip st-chip-orange"><Package size={12} /> {l.truck_type_required}</span>
       </div>
 
       <div className="grid grid-cols-1 gap-2 text-sm">
-        <div className="flex items-center gap-2 text-gray-700"><MapPin size={14} /> <span className="font-semibold" style={{ color: "#0C447C" }}>{l.pickup_location}</span> → <span className="font-semibold" style={{ color: "#E85D25" }}>{l.drop_location}</span></div>
+        <div className="flex items-center gap-2 text-gray-700"><MapPin size={14} /> <span className="font-semibold" style={{ color: "#0F6E6E" }}>{l.pickup_location}</span> → <span className="font-semibold" style={{ color: "#F5A623" }}>{l.drop_location}</span></div>
         <div className="flex items-center gap-2 text-gray-700"><Calendar size={14} /> Pickup on {l.pickup_date}</div>
         {l.rate && <div className="text-sm"><span className="st-chip st-chip-green">Rate: {l.rate}</span></div>}
       </div>
@@ -119,7 +119,7 @@ function EmptyState({ tab }) {
       <div className="mx-auto w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: "#F1F5F9" }}>
         <Icon size={22} />
       </div>
-      <div className="heading mt-3 text-xl font-bold uppercase" style={{ color: "#0C447C" }}>No {label} found</div>
+      <div className="heading mt-3 text-xl font-bold uppercase" style={{ color: "#0F6E6E" }}>No {label} found</div>
       <div className="text-sm text-gray-600 mt-1">Try adjusting filters or check back later.</div>
     </div>
   );
@@ -164,14 +164,14 @@ export default function Listings() {
     <div className="st-container py-8 sm:py-12" data-testid="listings-page">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Live Listings</h1>
+          <h1 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Live Listings</h1>
           <p className="text-sm uppercase tracking-widest opacity-70">ट्रक और माल की लाइव सूची</p>
         </div>
-        <div className="inline-flex rounded-lg border-2 overflow-hidden" style={{ borderColor: "#0C447C" }} data-testid="listings-tabs">
-          <button onClick={() => setTab("trucks")} className="px-5 h-11 font-bold text-sm uppercase" style={{ backgroundColor: tab === "trucks" ? "#0C447C" : "white", color: tab === "trucks" ? "white" : "#0C447C" }} data-testid="tab-trucks">
+        <div className="inline-flex rounded-lg border-2 overflow-hidden" style={{ borderColor: "#0F6E6E" }} data-testid="listings-tabs">
+          <button onClick={() => setTab("trucks")} className="px-5 h-11 font-bold text-sm uppercase" style={{ backgroundColor: tab === "trucks" ? "#0F6E6E" : "white", color: tab === "trucks" ? "white" : "#0F6E6E" }} data-testid="tab-trucks">
             <TruckIcon size={16} className="inline mr-1.5 -mt-1" /> Trucks
           </button>
-          <button onClick={() => setTab("loads")} className="px-5 h-11 font-bold text-sm uppercase" style={{ backgroundColor: tab === "loads" ? "#0C447C" : "white", color: tab === "loads" ? "white" : "#0C447C" }} data-testid="tab-loads">
+          <button onClick={() => setTab("loads")} className="px-5 h-11 font-bold text-sm uppercase" style={{ backgroundColor: tab === "loads" ? "#0F6E6E" : "white", color: tab === "loads" ? "white" : "#0F6E6E" }} data-testid="tab-loads">
             <Package size={16} className="inline mr-1.5 -mt-1" /> Loads
           </button>
         </div>
@@ -180,8 +180,8 @@ export default function Listings() {
       {/* Filters */}
       <div className="mt-5 st-card" data-testid="filters-panel">
         <div className="flex items-center justify-between mb-3">
-          <div className="inline-flex items-center gap-2 heading uppercase text-sm font-bold" style={{ color: "#0C447C" }}><Filter size={14} /> Filters</div>
-          <button onClick={clearFilters} className="text-xs font-semibold inline-flex items-center gap-1" style={{ color: "#E85D25" }} data-testid="clear-filters-btn"><X size={12} /> Clear</button>
+          <div className="inline-flex items-center gap-2 heading uppercase text-sm font-bold" style={{ color: "#0F6E6E" }}><Filter size={14} /> Filters</div>
+          <button onClick={clearFilters} className="text-xs font-semibold inline-flex items-center gap-1" style={{ color: "#F5A623" }} data-testid="clear-filters-btn"><X size={12} /> Clear</button>
         </div>
         {tab === "trucks"
           ? <TruckFilters filters={truckFilters} setFilters={setTruckFilters} />

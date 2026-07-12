@@ -4,28 +4,31 @@ import { COMPANY_ADDRESS, COMPANY_PHONE, COMPANY_WA_NUMBER, waLink, openWa } fro
 import TestimonialsSection from "@/components/TestimonialsSection";
 import GallerySection from "@/components/GallerySection";
 import BranchesSection from "@/components/BranchesSection";
+import { useReveal } from "@/hooks/useReveal";
 
 const HERO_IMG =
   "https://images.pexels.com/photos/5774277/pexels-photo-5774277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
 
 export default function Home() {
+  const revealRef = useReveal();
   return (
-    <div data-testid="home-page">
+    <div data-testid="home-page" ref={revealRef}>
       {/* HERO */}
       <section className="relative overflow-hidden" data-testid="hero-section">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${HERO_IMG})` }}
+          style={{ backgroundImage: `url(${HERO_IMG})`, filter: "saturate(1.1) contrast(1.05)" }}
           aria-hidden
         />
-        <div className="absolute inset-0" style={{ backgroundColor: "rgba(12,68,124,0.88)" }} aria-hidden />
+        {/* Animated teal → amber gradient overlay */}
+        <div className="absolute inset-0 st-anim-gradient" aria-hidden />
         <div className="relative st-container py-16 sm:py-24 text-white">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-5" style={{ backgroundColor: "#E85D25" }}>
+          <div className="max-w-3xl st-fade-up">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 text-slate-900" style={{ backgroundColor: "#F5A623" }}>
               <ShieldCheck size={14} /> Verified Trucking Network
             </div>
-            <h1 className="heading text-5xl sm:text-6xl font-extrabold uppercase leading-none">
-              Siyaram <span style={{ color: "#E85D25" }}>Transport</span>
+            <h1 className="heading text-5xl sm:text-6xl font-extrabold leading-tight">
+              Siyaram <span style={{ color: "#F5A623" }}>Transport</span>
             </h1>
             <p className="mt-3 text-lg sm:text-xl font-medium opacity-95">
               <MapPin className="inline-block mr-1" size={18} /> {COMPANY_ADDRESS}
@@ -71,8 +74,8 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="st-container py-16" data-testid="how-it-works">
-        <h2 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>
+      <section className="st-container py-16 reveal" data-testid="how-it-works">
+        <h2 className="heading text-3xl sm:text-4xl font-bold" style={{ color: "#0F6E6E" }}>
           How it works <span className="text-base font-medium normal-case opacity-60 ml-2">कैसे काम करता है</span>
         </h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -100,50 +103,50 @@ export default function Home() {
             },
           ].map((c) => (
             <div key={c.key} className="st-card" data-testid={`how-card-${c.key}`}>
-              <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#E85D25" }}>{c.icon}</div>
-              <div className="heading mt-4 text-xl font-bold uppercase" style={{ color: "#0C447C" }}>{c.title}</div>
+              <div className="w-11 h-11 rounded-lg flex items-center justify-center text-slate-900" style={{ backgroundColor: "#F5A623" }}>{c.icon}</div>
+              <div className="heading mt-4 text-xl font-semibold" style={{ color: "#0F6E6E" }}>{c.title}</div>
               <div className="text-xs uppercase tracking-widest mt-1 opacity-70">{c.hi}</div>
-              <p className="mt-3 text-[15px] text-gray-700">{c.text}</p>
+              <p className="mt-3 text-[15px] text-slate-700">{c.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* RATE CALCULATOR TEASER */}
-      <section className="st-container py-4">
-        <Link to="/rate-calculator" className="st-card flex flex-col md:flex-row md:items-center gap-4 hover:shadow-md transition-shadow" data-testid="rate-teaser">
-          <div className="w-12 h-12 rounded-md flex items-center justify-center text-white shrink-0" style={{ backgroundColor: "#E85D25" }}>
+      <section className="st-container py-4 reveal">
+        <Link to="/rate-calculator" className="st-card flex flex-col md:flex-row md:items-center gap-4" data-testid="rate-teaser">
+          <div className="w-12 h-12 rounded-lg flex items-center justify-center text-slate-900 shrink-0" style={{ backgroundColor: "#F5A623" }}>
             <Calculator size={22} />
           </div>
           <div className="flex-1">
-            <div className="heading text-xl font-bold uppercase" style={{ color: "#0C447C" }}>Estimate your freight in 10 seconds</div>
-            <div className="text-sm text-gray-600">Enter distance and weight — see typical rate range for Indian trucking market.</div>
+            <div className="heading text-xl font-semibold" style={{ color: "#0F6E6E" }}>Estimate your freight in 10 seconds</div>
+            <div className="text-sm text-slate-600">Enter distance and weight — see typical rate range for Indian trucking market.</div>
           </div>
-          <div className="inline-flex items-center gap-1 font-bold uppercase text-sm" style={{ color: "#E85D25" }}>Open Calculator <ArrowRight size={16} /></div>
+          <div className="inline-flex items-center gap-1 font-semibold text-sm" style={{ color: "#B47512" }}>Open Calculator <ArrowRight size={16} /></div>
         </Link>
       </section>
 
       {/* TESTIMONIALS */}
-      <TestimonialsSection />
+      <div className="reveal"><TestimonialsSection /></div>
 
       {/* GALLERY */}
-      <GallerySection />
+      <div className="reveal"><GallerySection /></div>
 
       {/* BRANCHES */}
-      <BranchesSection />
+      <div className="reveal"><BranchesSection /></div>
 
       {/* BOTTOM CTA */}
-      <section className="st-container pb-16">
-        <div className="rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style={{ backgroundColor: "#0C447C" }} data-testid="bottom-cta">
+      <section className="st-container pb-16 reveal">
+        <div className="rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg" style={{ backgroundColor: "#0F6E6E" }} data-testid="bottom-cta">
           <div className="text-white">
-            <div className="heading text-2xl sm:text-3xl font-bold uppercase">Ready to move? Chaliye shuru karte hain.</div>
+            <div className="heading text-2xl sm:text-3xl font-semibold">Ready to move? Chaliye shuru karte hain.</div>
             <div className="text-white/80 mt-1">Register your truck or post a load in under 2 minutes.</div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link to="/register-truck" className="st-btn-primary" data-testid="bottom-cta-register">
               <Truck size={20} /> Register Truck <ArrowRight size={18} />
             </Link>
-            <Link to="/post-load" className="inline-flex items-center justify-center gap-2 h-14 px-6 rounded-lg font-bold text-lg bg-white" style={{ color: "#0C447C" }} data-testid="bottom-cta-post-load">
+            <Link to="/post-load" className="inline-flex items-center justify-center gap-2 h-14 px-6 rounded-lg font-semibold text-lg bg-white transition-all duration-200 hover:scale-[1.02]" style={{ color: "#0F6E6E" }} data-testid="bottom-cta-post-load">
               <Package size={20} /> Post Load
             </Link>
           </div>

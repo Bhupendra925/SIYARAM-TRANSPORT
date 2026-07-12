@@ -33,11 +33,11 @@ export default function AdminLogin() {
     <div className="st-container py-10 sm:py-16" data-testid="admin-login-page">
       <div className="max-w-md mx-auto st-card">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#0C447C" }}>
+          <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#0F6E6E" }}>
             <ShieldCheck size={22} />
           </div>
           <div>
-            <h1 className="heading text-2xl sm:text-3xl font-bold uppercase" style={{ color: "#0C447C" }}>Admin Login</h1>
+            <h1 className="heading text-2xl sm:text-3xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Admin Login</h1>
             <p className="text-xs uppercase tracking-widest opacity-70">Restricted access</p>
           </div>
         </div>

@@ -15,10 +15,10 @@ const navItems = [
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#0C447C" }} data-testid="site-header">
+    <header className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#0F6E6E" }} data-testid="site-header">
       <div className="st-container flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2 text-white" data-testid="brand-link">
-          <div className="w-9 h-9 rounded-md flex items-center justify-center" style={{ backgroundColor: "#E85D25" }}>
+          <div className="w-9 h-9 rounded-md flex items-center justify-center" style={{ backgroundColor: "#F5A623" }}>
             <Truck size={20} className="text-white" />
           </div>
           <div className="leading-tight">
@@ -36,7 +36,7 @@ function Header() {
               data-testid={`nav-${n.to.replace("/", "") || "home"}`}
               className={({ isActive }) =>
                 `px-4 h-10 rounded-md flex items-center text-sm font-semibold uppercase tracking-wide transition-colors ${
-                  isActive ? "bg-[#E85D25] text-white" : "text-white/90 hover:bg-white/10"
+                  isActive ? "bg-[#F5A623] text-white" : "text-white/90 hover:bg-white/10"
                 }`
               }
             >
@@ -47,7 +47,7 @@ function Header() {
             href={`tel:${COMPANY_PHONE}`}
             data-testid="header-call-btn"
             className="ml-2 inline-flex items-center gap-2 h-10 px-4 rounded-md font-bold text-sm uppercase"
-            style={{ backgroundColor: "#E85D25", color: "white" }}
+            style={{ backgroundColor: "#F5A623", color: "white" }}
           >
             <Phone size={16} /> {COMPANY_PHONE}
           </a>
@@ -75,7 +75,7 @@ function Header() {
                 data-testid={`mobile-nav-${n.to.replace("/", "") || "home"}`}
                 className={({ isActive }) =>
                   `px-4 py-3 rounded-md text-base font-semibold ${
-                    isActive ? "bg-[#E85D25] text-white" : "text-white/95 hover:bg-white/10"
+                    isActive ? "bg-[#F5A623] text-white" : "text-white/95 hover:bg-white/10"
                   }`
                 }
               >
@@ -102,11 +102,11 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="mt-16" style={{ backgroundColor: "#0C447C" }}>
+    <footer className="mt-16" style={{ backgroundColor: "#0F6E6E" }}>
       <div className="st-container py-10 grid gap-8 md:grid-cols-3 text-white">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-9 h-9 rounded-md flex items-center justify-center" style={{ backgroundColor: "#E85D25" }}>
+            <div className="w-9 h-9 rounded-md flex items-center justify-center" style={{ backgroundColor: "#F5A623" }}>
               <Truck size={20} />
             </div>
             <div>

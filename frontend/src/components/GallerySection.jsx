@@ -37,11 +37,11 @@ export default function GallerySection() {
   return (
     <section className="st-container py-16" data-testid="gallery-section">
       <div className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#E85D25" }}>
+        <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#F5A623" }}>
           <Camera size={20} />
         </div>
         <div>
-          <h2 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0C447C" }}>Our Fleet &amp; Team</h2>
+          <h2 className="heading text-3xl sm:text-4xl font-bold uppercase" style={{ color: "#0F6E6E" }}>Our Fleet &amp; Team</h2>
           <p className="text-sm uppercase tracking-widest opacity-70">फोटो गैलरी — Photo gallery</p>
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function GallerySection() {
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 p-3 text-white" style={{ background: "linear-gradient(0deg, rgba(12,68,124,0.85), transparent)" }}>
+            <div className="absolute inset-x-0 bottom-0 p-3 text-white" style={{ background: "linear-gradient(0deg, rgba(15,110,110,0.85), transparent)" }}>
               <div className="heading text-sm font-bold uppercase tracking-wide">{p.label}</div>
             </div>
           </div>
