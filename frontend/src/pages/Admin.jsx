@@ -93,19 +93,34 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       try {
         const { data } = await api.get("/auth/me");
+        if (cancelled) return;
         setMe(data);
         await refresh();
       } catch {
-        navigate("/admin/login");
+        if (!cancelled) navigate("/admin/login");
       }
     })();
+    // If any /api/* call gets 401 later, api.js dispatches this event
+    // so we can send the user back to the login page without stale UI.
+    const onUnauth = () => navigate("/admin/login");
+    window.addEventListener("st-admin-unauthorized", onUnauth);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("st-admin-unauthorized", onUnauth);
+    };
   }, [navigate, refresh]);
 
-  const logout = () => {
-    localStorage.removeItem("st_admin_token");
+  const logout = async () => {
+    try {
+      await api.post("/auth/logout");
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error("Logout call failed, clearing local state anyway", e);
+    }
     localStorage.removeItem("st_admin_email");
     navigate("/admin/login");
   };

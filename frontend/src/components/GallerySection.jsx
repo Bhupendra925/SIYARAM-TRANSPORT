@@ -2,26 +2,32 @@ import { Camera } from "lucide-react";
 
 const PHOTOS = [
   {
+    id: "highway-fleet",
     url: "https://images.pexels.com/photos/5774277/pexels-photo-5774277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     label: "Highway Fleet",
   },
   {
+    id: "container-trucks",
     url: "https://images.unsplash.com/photo-1601158935942-52255782d322?auto=format&fit=crop&w=800&q=80",
     label: "Container Trucks",
   },
   {
+    id: "long-haul-trailers",
     url: "https://images.unsplash.com/photo-1592805144716-feeccccef5ac?auto=format&fit=crop&w=800&q=80",
     label: "Long-haul Trailers",
   },
   {
+    id: "loading-bay",
     url: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80",
     label: "Loading Bay",
   },
   {
+    id: "night-dispatch",
     url: "https://images.pexels.com/photos/2199293/pexels-photo-2199293.jpeg?auto=compress&cs=tinysrgb&w=800",
     label: "Night Dispatch",
   },
   {
+    id: "driver-at-work",
     url: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80",
     label: "Driver at Work",
   },
@@ -41,11 +47,11 @@ export default function GallerySection() {
       </div>
 
       <div className="mt-8 grid gap-3 grid-cols-2 md:grid-cols-3">
-        {PHOTOS.map((p, i) => (
+        {PHOTOS.map((p) => (
           <div
-            key={i}
+            key={p.id}
             className="relative overflow-hidden rounded-xl group aspect-[4/3]"
-            data-testid={`gallery-photo-${i}`}
+            data-testid={`gallery-photo-${p.id}`}
           >
             <img
               src={p.url}

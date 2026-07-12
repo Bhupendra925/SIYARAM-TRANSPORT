@@ -78,25 +78,28 @@ export default function Home() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
             {
+              key: "register-truck",
               icon: <Truck size={24} />,
               title: "Register Your Truck",
               hi: "अपना ट्रक जोड़ें",
               text: "Driver aur truck ki details bharein. Sab logistics companies aur load-givers aap tak pahunchenge.",
             },
             {
+              key: "post-load",
               icon: <Package size={24} />,
               title: "Post a Load",
               hi: "माल पोस्ट करें",
               text: "Goods, pickup, drop aur date share karein. Verified trucks aap se turant contact karenge.",
             },
             {
+              key: "whatsapp",
               icon: <MessageCircle size={24} />,
               title: "Connect on WhatsApp",
               hi: "व्हाट्सएप पर जुड़ें",
               text: "Har listing par direct call aur WhatsApp — no middleman, no delay.",
             },
-          ].map((c, i) => (
-            <div key={i} className="st-card" data-testid={`how-card-${i}`}>
+          ].map((c) => (
+            <div key={c.key} className="st-card" data-testid={`how-card-${c.key}`}>
               <div className="w-11 h-11 rounded-md flex items-center justify-center text-white" style={{ backgroundColor: "#E85D25" }}>{c.icon}</div>
               <div className="heading mt-4 text-xl font-bold uppercase" style={{ color: "#0C447C" }}>{c.title}</div>
               <div className="text-xs uppercase tracking-widest mt-1 opacity-70">{c.hi}</div>

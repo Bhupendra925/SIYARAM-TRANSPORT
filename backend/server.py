@@ -5,7 +5,7 @@ import os
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request, Response
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import logging
@@ -28,6 +28,30 @@ api_router = APIRouter(prefix="/api")
 
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRY_HOURS = 24
+COOKIE_NAME = "st_admin_token"
+COOKIE_MAX_AGE = JWT_EXPIRY_HOURS * 3600
+COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "true").lower() == "true"
+
+
+def _set_auth_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=token,
+        httponly=True,
+        secure=COOKIE_SECURE,
+        samesite="lax",
+        max_age=COOKIE_MAX_AGE,
+        path="/",
+    )
+
+
+def _clear_auth_cookie(response: Response) -> None:
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        samesite="lax",
+        secure=COOKIE_SECURE,
+    )
 
 
 # ------------------ Utils ------------------
@@ -53,8 +77,11 @@ def create_access_token(sub: str, email: str) -> str:
 
 
 async def require_admin(request: Request) -> dict:
-    auth = request.headers.get('Authorization', '')
-    token = auth[7:] if auth.startswith('Bearer ') else request.cookies.get('access_token')
+    token = request.cookies.get(COOKIE_NAME)
+    if not token:
+        auth = request.headers.get('Authorization', '')
+        if auth.startswith('Bearer '):
+            token = auth[7:]
     if not token:
         raise HTTPException(status_code=401, detail="Not authenticated")
     try:
@@ -356,7 +383,10 @@ async def rate_estimate(distance_km: float, weight_tonnes: float):
     if distance_km <= 0 or weight_tonnes <= 0:
         raise HTTPException(status_code=400, detail="distance_km and weight_tonnes must be > 0")
     # Simple industry-inspired formula for Indian trucking (INR)
-    # Base rate per km scales with weight tier
+    # Base rate per km scales with weight tier. Defaults ensure variables are
+    # always initialized before use even if the tier branches change.
+    low_rate = 40
+    high_rate = 55
     if weight_tonnes <= 5:
         low_rate, high_rate = 18, 24
     elif weight_tonnes <= 10:
@@ -365,8 +395,6 @@ async def rate_estimate(distance_km: float, weight_tonnes: float):
         low_rate, high_rate = 28, 38
     elif weight_tonnes <= 32:
         low_rate, high_rate = 34, 46
-    else:
-        low_rate, high_rate = 40, 55
     low_total = int(round(distance_km * low_rate))
     high_total = int(round(distance_km * high_rate))
     return RateEstimateResponse(
@@ -381,13 +409,20 @@ async def rate_estimate(distance_km: float, weight_tonnes: float):
 
 # ------------------ Auth ------------------
 @api_router.post("/auth/login")
-async def login(payload: LoginPayload):
+async def login(payload: LoginPayload, response: Response):
     email = payload.email.strip().lower()
     admin = await db.admins.find_one({"email": email})
     if not admin or not verify_password(payload.password, admin['password_hash']):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     token = create_access_token(admin['id'], admin['email'])
-    return {"access_token": token, "token_type": "bearer", "email": admin['email'], "id": admin['id']}
+    _set_auth_cookie(response, token)
+    return {"email": admin['email'], "id": admin['id']}
+
+
+@api_router.post("/auth/logout")
+async def logout(response: Response):
+    _clear_auth_cookie(response)
+    return {"success": True}
 
 
 @api_router.get("/auth/me")

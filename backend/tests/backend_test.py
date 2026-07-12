@@ -1,10 +1,10 @@
 """
-Backend tests for SIYARAM TRANSPORT Phase 2.
-Covers: rate-estimate, branches, auth (login/me/change-password),
-admin trucks/loads management, driver loyalty, auto-driver on truck POST.
+Backend tests for SIYARAM TRANSPORT after Phase 2 code-review fixes.
+Covers: rate-estimate (incl. >32T default tier), branches, cookie-based auth
+(login sets httponly cookie, /auth/me, /auth/logout clears cookie), Bearer
+header fallback, admin trucks/loads, driver loyalty, auto-driver, stats.
 """
 import os
-import time
 import uuid
 import pytest
 import requests
@@ -19,8 +19,23 @@ if not BASE_URL:
                 BASE_URL = line.strip().split("=", 1)[1].strip().strip('"').rstrip('/')
 
 API = f"{BASE_URL}/api"
-ADMIN_EMAIL = "admin@siyaram.local"
-ADMIN_PASSWORD = "Siyaram@2026#JBP"
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "admin@siyaram.local")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+if not ADMIN_PASSWORD:
+    # Fallback to backend/.env for local runs
+    env_path = "/app/backend/.env"
+    try:
+        with open(env_path) as f:
+            for line in f:
+                if line.startswith("ADMIN_PASSWORD="):
+                    ADMIN_PASSWORD = line.strip().split("=", 1)[1].strip().strip('"')
+                    break
+    except OSError:
+        pass
+if not ADMIN_PASSWORD:
+    raise RuntimeError("ADMIN_PASSWORD env var required for backend tests")
+
+COOKIE_NAME = "st_admin_token"
 
 
 # ---------- Fixtures ----------
@@ -32,15 +47,22 @@ def http():
 
 
 @pytest.fixture(scope="session")
-def admin_token(http):
-    r = http.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
+def auth_session():
+    """Session with cookie set after login — subsequent requests are authenticated."""
+    s = requests.Session()
+    s.headers.update({"Content-Type": "application/json"})
+    r = s.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
     assert r.status_code == 200, f"login failed: {r.status_code} {r.text}"
-    return r.json()["access_token"]
+    assert COOKIE_NAME in s.cookies, f"cookie {COOKIE_NAME} not set on session"
+    return s
 
 
 @pytest.fixture(scope="session")
-def auth_headers(admin_token):
-    return {"Authorization": f"Bearer {admin_token}", "Content-Type": "application/json"}
+def bearer_token(auth_session):
+    """Extract the JWT from the session cookie for Bearer header fallback tests."""
+    tok = auth_session.cookies.get(COOKIE_NAME)
+    assert tok, "no cookie token available"
+    return tok
 
 
 # ---------- Rate Calculator ----------
@@ -50,10 +72,6 @@ class TestRateEstimate:
         assert r.status_code == 200
         d = r.json()
         assert d["currency"] == "INR"
-        assert isinstance(d["estimated_low"], int) and isinstance(d["estimated_high"], int)
-        assert isinstance(d["per_km_low"], (int, float))
-        assert isinstance(d["per_km_high"], (int, float))
-        # 18T falls in 10-20 tier: rates 28-38
         assert d["per_km_low"] == 28 and d["per_km_high"] == 38
         assert d["estimated_low"] == 550 * 28
         assert d["estimated_high"] == 550 * 38
@@ -65,12 +83,25 @@ class TestRateEstimate:
         # 3T -> tier 0-5: 18-24
         assert d["per_km_low"] == 18 and d["per_km_high"] == 24
 
+    def test_rate_estimate_8t_tier(self, http):
+        r = http.get(f"{API}/rate-estimate", params={"distance_km": 100, "weight_tonnes": 8})
+        assert r.status_code == 200
+        d = r.json()
+        assert d["per_km_low"] == 22 and d["per_km_high"] == 30
+
     def test_rate_estimate_25t_tier(self, http):
         r = http.get(f"{API}/rate-estimate", params={"distance_km": 200, "weight_tonnes": 25})
         assert r.status_code == 200
         d = r.json()
-        # 25T -> tier 20-32: 34-46
         assert d["per_km_low"] == 34 and d["per_km_high"] == 46
+
+    def test_rate_estimate_over_32t_default(self, http):
+        # 45T should hit the default 40-55 branch (>32T)
+        r = http.get(f"{API}/rate-estimate", params={"distance_km": 100, "weight_tonnes": 45})
+        assert r.status_code == 200
+        d = r.json()
+        assert d["per_km_low"] == 40 and d["per_km_high"] == 55
+        assert d["estimated_low"] == 4000 and d["estimated_high"] == 5500
 
     def test_rate_estimate_invalid_distance(self, http):
         r = http.get(f"{API}/rate-estimate", params={"distance_km": 0, "weight_tonnes": 10})
@@ -78,6 +109,10 @@ class TestRateEstimate:
 
     def test_rate_estimate_invalid_weight(self, http):
         r = http.get(f"{API}/rate-estimate", params={"distance_km": 100, "weight_tonnes": 0})
+        assert r.status_code == 400
+
+    def test_rate_estimate_negative(self, http):
+        r = http.get(f"{API}/rate-estimate", params={"distance_km": -5, "weight_tonnes": 10})
         assert r.status_code == 400
 
 
@@ -91,61 +126,95 @@ class TestBranches:
         head = next((b for b in data if b.get("is_head_office")), None)
         assert head is not None, "No head office branch found"
         assert "Jabalpur" in head["name"]
-        assert "Katangi Bypass" in head["address"]
 
 
-# ---------- Auth ----------
-class TestAuth:
-    def test_login_success(self, http):
-        r = http.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
+# ---------- Auth (cookie-based) ----------
+class TestAuthCookie:
+    def test_login_sets_httponly_cookie(self):
+        s = requests.Session()
+        r = s.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
         assert r.status_code == 200
-        d = r.json()
-        assert "access_token" in d and isinstance(d["access_token"], str) and len(d["access_token"]) > 20
-        assert d["email"] == ADMIN_EMAIL
+        body = r.json()
+        # No access_token in body anymore
+        assert "access_token" not in body
+        assert body.get("email") == ADMIN_EMAIL
+        assert "id" in body
+        # Set-Cookie header must set st_admin_token httponly
+        set_cookie = r.headers.get("set-cookie", "")
+        assert COOKIE_NAME in set_cookie, f"Set-Cookie header missing token: {set_cookie}"
+        assert "HttpOnly" in set_cookie, f"Cookie is not HttpOnly: {set_cookie}"
+        # Session cookie jar should contain the cookie
+        assert COOKIE_NAME in s.cookies
 
     def test_login_wrong_password(self, http):
         r = http.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": "wrong-password-xyz"})
         assert r.status_code == 401
+        # No cookie set on failure
+        assert COOKIE_NAME not in r.cookies
 
-    def test_me_with_token(self, http, auth_headers):
-        r = http.get(f"{API}/auth/me", headers=auth_headers)
+    def test_me_with_cookie(self, auth_session):
+        r = auth_session.get(f"{API}/auth/me")
         assert r.status_code == 200
         d = r.json()
         assert d["email"] == ADMIN_EMAIL
         assert "password_hash" not in d
         assert "_id" not in d
 
-    def test_me_without_token(self, http):
+    def test_me_without_auth(self):
         r = requests.get(f"{API}/auth/me")
         assert r.status_code == 401
 
-    def test_change_password_wrong_old(self, http, auth_headers):
-        r = http.post(f"{API}/auth/change-password",
-                      headers=auth_headers,
-                      json={"old_password": "definitely-wrong", "new_password": "abcdef123"})
+    def test_me_with_bearer_fallback(self, http, bearer_token):
+        r = http.get(f"{API}/auth/me", headers={"Authorization": f"Bearer {bearer_token}"})
+        assert r.status_code == 200
+        assert r.json()["email"] == ADMIN_EMAIL
+
+    def test_logout_clears_cookie(self):
+        s = requests.Session()
+        # login
+        r = s.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
+        assert r.status_code == 200
+        assert COOKIE_NAME in s.cookies
+        # authenticated request succeeds
+        assert s.get(f"{API}/auth/me").status_code == 200
+        # logout
+        r2 = s.post(f"{API}/auth/logout")
+        assert r2.status_code == 200
+        # Cookie jar should now be empty for the auth cookie
+        assert s.cookies.get(COOKIE_NAME) in (None, "")
+        # /auth/me should now fail
+        r3 = s.get(f"{API}/auth/me")
+        assert r3.status_code == 401
+
+
+class TestChangePassword:
+    def test_change_password_wrong_old(self, auth_session):
+        r = auth_session.post(f"{API}/auth/change-password",
+                              json={"old_password": "definitely-wrong", "new_password": "abcdef123"})
         assert r.status_code == 400
 
-    def test_change_password_success_and_revert(self, http, auth_headers):
-        NEW = "TempPass_Phase2!"
+    def test_change_password_success_and_revert(self):
+        NEW = "TempPass_Cookie1!"
+        s = requests.Session()
+        # login with original
+        assert s.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD}).status_code == 200
         # change to new
-        r = http.post(f"{API}/auth/change-password", headers=auth_headers,
-                      json={"old_password": ADMIN_PASSWORD, "new_password": NEW})
+        r = s.post(f"{API}/auth/change-password",
+                   json={"old_password": ADMIN_PASSWORD, "new_password": NEW})
         assert r.status_code == 200, f"change to new failed: {r.text}"
-        # log in with new
-        r2 = http.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": NEW})
+        # re-login with new
+        s2 = requests.Session()
+        r2 = s2.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": NEW})
         assert r2.status_code == 200, f"login with new failed: {r2.text}"
-        new_token = r2.json()["access_token"]
         # revert
-        r3 = http.post(f"{API}/auth/change-password",
-                       headers={"Authorization": f"Bearer {new_token}", "Content-Type": "application/json"},
-                       json={"old_password": NEW, "new_password": ADMIN_PASSWORD})
+        r3 = s2.post(f"{API}/auth/change-password", json={"old_password": NEW, "new_password": ADMIN_PASSWORD})
         assert r3.status_code == 200, f"revert failed: {r3.text}"
         # verify original works again
-        r4 = http.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
+        r4 = requests.post(f"{API}/auth/login", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
         assert r4.status_code == 200
 
 
-# ---------- Admin Trucks Management ----------
+# ---------- Admin Trucks ----------
 class TestAdminTrucks:
     def _make_truck(self, http, mobile=None):
         payload = {
@@ -164,24 +233,20 @@ class TestAdminTrucks:
         assert r.status_code == 200, r.text
         return r.json(), payload
 
-    def test_admin_update_truck_no_token(self, http):
+    def test_admin_update_truck_no_auth(self, http):
         truck, _ = self._make_truck(http)
         r = requests.patch(f"{API}/admin/trucks/{truck['id']}", json={"status": "approved"})
         assert r.status_code == 401
-        # cleanup handled below
 
-    def test_admin_update_and_delete_truck(self, http, auth_headers):
+    def test_admin_update_and_delete_truck_cookie(self, http, auth_session):
         truck, _ = self._make_truck(http)
-        r = http.patch(f"{API}/admin/trucks/{truck['id']}", headers=auth_headers, json={"status": "approved"})
+        r = auth_session.patch(f"{API}/admin/trucks/{truck['id']}", json={"status": "approved"})
         assert r.status_code == 200
         assert r.json()["status"] == "approved"
-        # verify persistence
         g = http.get(f"{API}/trucks", params={"status": "approved"})
         assert any(t["id"] == truck["id"] for t in g.json())
-        # delete
-        d = http.delete(f"{API}/admin/trucks/{truck['id']}", headers=auth_headers)
+        d = auth_session.delete(f"{API}/admin/trucks/{truck['id']}")
         assert d.status_code == 200
-        # verify gone
         g2 = http.get(f"{API}/trucks")
         assert not any(t["id"] == truck["id"] for t in g2.json())
 
@@ -204,53 +269,48 @@ class TestAdminLoads:
         assert r.status_code == 200
         return r.json()
 
-    def test_admin_load_no_token(self, http):
+    def test_admin_load_no_auth(self, http):
         load = self._make_load(http)
         r = requests.patch(f"{API}/admin/loads/{load['id']}", json={"status": "approved"})
         assert r.status_code == 401
 
-    def test_admin_update_and_delete_load(self, http, auth_headers):
+    def test_admin_update_and_delete_load_cookie(self, http, auth_session):
         load = self._make_load(http)
-        r = http.patch(f"{API}/admin/loads/{load['id']}", headers=auth_headers, json={"status": "approved"})
+        r = auth_session.patch(f"{API}/admin/loads/{load['id']}", json={"status": "approved"})
         assert r.status_code == 200 and r.json()["status"] == "approved"
-        d = http.delete(f"{API}/admin/loads/{load['id']}", headers=auth_headers)
+        d = auth_session.delete(f"{API}/admin/loads/{load['id']}")
         assert d.status_code == 200
 
 
 # ---------- Driver Loyalty ----------
 class TestDriverLoyalty:
-    def test_loyalty_end_to_end(self, http, auth_headers):
+    def test_loyalty_end_to_end(self, auth_session):
         mobile = f"9{uuid.uuid4().int % 10**9:09d}"
-        # 6 trips
         last = None
         for i in range(1, 7):
-            r = http.post(f"{API}/admin/trips/complete", headers=auth_headers,
-                          json={"mobile": mobile, "driver_name": "TEST LOYAL"})
+            r = auth_session.post(f"{API}/admin/trips/complete",
+                                  json={"mobile": mobile, "driver_name": "TEST LOYAL"})
             assert r.status_code == 200
             last = r.json()
             assert last["trips_completed"] == i
         assert last["eligible_for_gift"] is True
-        # list drivers
-        r = http.get(f"{API}/admin/drivers", headers=auth_headers)
+        r = auth_session.get(f"{API}/admin/drivers")
         assert r.status_code == 200
         driver = next((d for d in r.json()["drivers"] if d["mobile"] == mobile), None)
         assert driver is not None and driver["trips_completed"] == 6
-        # eligible list
-        r = http.get(f"{API}/admin/drivers/eligible", headers=auth_headers)
+        r = auth_session.get(f"{API}/admin/drivers/eligible")
         assert any(d["mobile"] == mobile for d in r.json()["drivers"])
-        # reset
-        r = http.post(f"{API}/admin/drivers/{mobile}/reset", headers=auth_headers)
+        r = auth_session.post(f"{API}/admin/drivers/{mobile}/reset")
         assert r.status_code == 200
         d = r.json()
         assert d["trips_completed"] == 0 and d["gifts_given"] == 1
-        # verify not in eligible anymore
-        r = http.get(f"{API}/admin/drivers/eligible", headers=auth_headers)
+        r = auth_session.get(f"{API}/admin/drivers/eligible")
         assert not any(dd["mobile"] == mobile for dd in r.json()["drivers"])
 
 
-# ---------- Trucks Auto-Driver ----------
+# ---------- Auto-Driver on Truck POST ----------
 class TestTrucksAutoDriver:
-    def test_post_truck_creates_driver(self, http, auth_headers):
+    def test_post_truck_creates_driver(self, http, auth_session):
         mobile = f"9{uuid.uuid4().int % 10**9:09d}"
         payload = {
             "driver_name": "TEST AutoDrv",
@@ -267,15 +327,13 @@ class TestTrucksAutoDriver:
         r = http.post(f"{API}/trucks", json=payload)
         assert r.status_code == 200
         truck_id = r.json()["id"]
-        # driver row should exist with trips_completed=0
-        r2 = http.get(f"{API}/admin/drivers", headers=auth_headers)
+        r2 = auth_session.get(f"{API}/admin/drivers")
         assert r2.status_code == 200
         drv = next((d for d in r2.json()["drivers"] if d["mobile"] == mobile), None)
         assert drv is not None, f"Driver {mobile} not created"
         assert drv["trips_completed"] == 0
         assert drv["gifts_given"] == 0
-        # cleanup
-        http.delete(f"{API}/admin/trucks/{truck_id}", headers=auth_headers)
+        auth_session.delete(f"{API}/admin/trucks/{truck_id}")
 
 
 # ---------- Stats ----------

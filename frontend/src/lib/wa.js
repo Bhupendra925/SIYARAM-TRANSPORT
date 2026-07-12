@@ -19,14 +19,20 @@ export function openWa(url) {
     try {
       const w = window.open(url, "_blank", "noopener,noreferrer");
       if (w) return;
-    } catch (_) {}
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error("openWa: window.open failed", err);
+    }
     // Fallback: break out of iframe to the top window
     try {
       if (window.top && window.top !== window) {
         window.top.location.href = url;
         return;
       }
-    } catch (_) {}
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error("openWa: window.top navigation failed", err);
+    }
     window.location.href = url;
   };
 }

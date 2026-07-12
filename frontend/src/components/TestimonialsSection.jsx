@@ -2,24 +2,28 @@ import { Star, Quote } from "lucide-react";
 
 const TESTIMONIALS = [
   {
+    id: "ramesh-yadav",
     name: "Ramesh Yadav",
     role: "Truck Owner, Jabalpur",
     text: "Siyaram Transport ne mera 22-feet truck 2 dino mein book kara diya. Bahut hi bharosemand service hai. Dhanyawad!",
     stars: 5,
   },
   {
+    id: "priya-logistics",
     name: "Priya Logistics",
     role: "Shipper, Nagpur",
     text: "We posted a cement load and within 30 minutes 3 drivers called back. Fast, honest and no middleman charges.",
     stars: 5,
   },
   {
+    id: "suresh-kumar",
     name: "Suresh Kumar",
     role: "Container Driver",
     text: "6 trip complete karne ke baad free dress gift bhi mila. Aisa care aur kahaan milta hai? Jai Siyaram Transport!",
     stars: 5,
   },
   {
+    id: "arun-steel",
     name: "Arun Steel Traders",
     role: "Regular Client",
     text: "Reliable trucks Jabalpur → Mumbai route par har hafte. Rates transparent hain, driver bhi verified.",
@@ -53,8 +57,8 @@ export default function TestimonialsSection() {
       </div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {TESTIMONIALS.map((t, i) => (
-          <div key={i} className="st-card flex flex-col gap-3" data-testid={`testimonial-card-${i}`}>
+        {TESTIMONIALS.map((t) => (
+          <div key={t.id} className="st-card flex flex-col gap-3" data-testid={`testimonial-card-${t.id}`}>
             <div className="flex items-center justify-between">
               <Stars n={t.stars} />
               <Quote size={18} style={{ color: "#E85D25" }} />

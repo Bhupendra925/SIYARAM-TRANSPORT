@@ -1,0 +1,30 @@
+{
+  "summary": "Phase 2 code-review fixes re-verified. Backend: 24/24 pytest cases pass, incl. new cookie-based auth (login sets HttpOnly st_admin_token cookie, /auth/me works with cookie, /auth/logout clears cookie + subsequent /auth/me is 401, Bearer header fallback still works), >32T default tier (40-55), and full regression (rate tiers, branches, admin trucks/loads CRUD via cookie, driver loyalty end-to-end, auto-driver on POST /trucks, stats). Frontend: /admin without cookie → /admin/login; login sets st_admin_token cookie (HttpOnly=true, secure=true, SameSite=Lax) and localStorage.st_admin_email='admin@siyaram.local'; NO localStorage.st_admin_token set; admin dashboard renders; logout POSTs /api/auth/logout, clears cookie + st_admin_email, redirects to /admin/login; manually clearing cookies then visiting /admin triggers 401 → redirect via st-admin-unauthorized event; Home renders all 4 testimonial-card-<id>, 6 gallery-photo-<id>, 3 how-card-<key> stable-ID cards; RateCalculator 550km@18T → ₹15,400 – ₹20,900 with rate-post-load-btn/rate-find-trucks-btn present; Listings apply-filters-btn clickable, tab switching works. Fixed one bug found in TestimonialsSection.jsx (still used array index `i` for key/data-testid).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "RegisterTruck (and any page with <select>)", "issues": ["React hydration warning in console: <span> cannot be a child of <option>. Caused by Emergent visual editor injecting overlay <span> elements inside <option> tags. Not a real bug in app code; harmless in production build but pollutes dev console."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "FIXED by testing agent: /app/frontend/src/components/TestimonialsSection.jsx map still used `(t, i) => key={i} data-testid=`testimonial-card-${i}`` even though the review request stated stable IDs were applied. The data array already had `id` fields ('ramesh-yadav' etc.) so the fix was a one-line change to use `t.id`. Now matches the pattern in GallerySection.jsx and Home.jsx how-cards.",
+    "server.py login endpoint no longer returns `access_token` in body (only {email,id}) — per the cookie migration. Backward-compat note: any external clients that previously read access_token from JSON body will break; only the Bearer-header fallback in require_admin remains for backward-compat, but there is no way to obtain a bearer token via API now unless you read the cookie. Consider documenting this behaviour."
+  ],
+  "updated_files": [
+    "/app/frontend/src/components/TestimonialsSection.jsx (index → stable id in map)",
+    "/app/backend/tests/backend_test.py (refactored to cookie-based Session; added tests: >32T default tier, 8T tier, negative distance, login sets HttpOnly cookie, /auth/me via cookie, Bearer fallback, /auth/logout clears cookie)"
+  ],
+  "success_rate": {"backend": "100% (24/24 pytest)", "frontend": "100% (all listed flows verified)"},
+  "test_credentials": "admin@siyaram.local / Siyaram@2026#JBP — verified intact after all tests (curl login → 200)",
+  "seed_data_creation": "A few TEST_-prefixed trucks/loads and driver records created during pytest run; cleanup handled inline via DELETE. Original admin credentials NOT changed by UI change-password test (only 2 of the 3 password inputs were filled in the modal, so the change never went through; backend pytest fully covers change-password + revert).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend cookie-auth is source of truth; login only sets cookie (no access_token in body). To get a Bearer token for backward-compat tests, extract session.cookies['st_admin_token'] after login and pass as Authorization: Bearer. Frontend axios sets withCredentials:true and no longer stores token in localStorage; only st_admin_email is set as UI hint. On 401, api.js dispatches window event 'st-admin-unauthorized' which Admin.jsx listens for. TestimonialsSection.jsx map was fixed to use t.id. Emergent visual editor injects overlay <span> inside <option> elements → causes React hydration warnings on RegisterTruck/PostLoad and also breaks Playwright select_option — use page.select_option('select[data-testid=...]', 'value') carefully or use force-eval. Rate calculator requires clicking calculate-btn (does NOT auto-compute)."
+}

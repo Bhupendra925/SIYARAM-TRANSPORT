@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Phone, MessageCircle, Truck as TruckIcon, Package, MapPin, Calendar, Ruler, Weight, Search, Filter, X, LifeBuoy } from "lucide-react";
 import { api } from "@/lib/api";
 import { waLink, openWa, truckInquiryMessage, loadInquiryMessage } from "@/lib/wa";
@@ -95,32 +95,37 @@ export default function Listings() {
   const [truckFilters, setTruckFilters] = useState({ location: "", destination: "", truck_type: "All", min_capacity: "" });
   const [loadFilters, setLoadFilters] = useState({ pickup: "", drop: "", truck_type: "All", date: "" });
 
-  const loadTrucks = async () => {
+  const loadTrucks = useCallback(async (overrideFilters) => {
     setLoading(true);
     try {
+      const f = overrideFilters || truckFilters;
       const params = {};
-      if (truckFilters.location) params.location = truckFilters.location;
-      if (truckFilters.destination) params.destination = truckFilters.destination;
-      if (truckFilters.truck_type && truckFilters.truck_type !== "All") params.truck_type = truckFilters.truck_type;
-      if (truckFilters.min_capacity) params.min_capacity = parseFloat(truckFilters.min_capacity);
+      if (f.location) params.location = f.location;
+      if (f.destination) params.destination = f.destination;
+      if (f.truck_type && f.truck_type !== "All") params.truck_type = f.truck_type;
+      if (f.min_capacity) params.min_capacity = parseFloat(f.min_capacity);
       const { data } = await api.get("/trucks", { params });
       setTrucks(data);
     } finally { setLoading(false); }
-  };
+  }, [truckFilters]);
 
-  const loadLoads = async () => {
+  const loadLoads = useCallback(async (overrideFilters) => {
     setLoading(true);
     try {
+      const f = overrideFilters || loadFilters;
       const params = {};
-      if (loadFilters.pickup) params.pickup = loadFilters.pickup;
-      if (loadFilters.drop) params.drop = loadFilters.drop;
-      if (loadFilters.truck_type && loadFilters.truck_type !== "All") params.truck_type = loadFilters.truck_type;
-      if (loadFilters.date) params.date = loadFilters.date;
+      if (f.pickup) params.pickup = f.pickup;
+      if (f.drop) params.drop = f.drop;
+      if (f.truck_type && f.truck_type !== "All") params.truck_type = f.truck_type;
+      if (f.date) params.date = f.date;
       const { data } = await api.get("/loads", { params });
       setLoads(data);
     } finally { setLoading(false); }
-  };
+  }, [loadFilters]);
 
+  // Only auto-fetch when the tab changes. Filters are text inputs that
+  // require an explicit "Search" click, so we intentionally don't
+  // re-fetch on every keystroke.
   useEffect(() => {
     if (tab === "trucks") loadTrucks();
     else loadLoads();

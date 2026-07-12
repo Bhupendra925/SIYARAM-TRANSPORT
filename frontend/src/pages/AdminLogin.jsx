@@ -14,9 +14,11 @@ export default function AdminLogin() {
     e.preventDefault();
     setLoading(true);
     try {
-      const { data } = await api.post("/auth/login", { email, password });
-      localStorage.setItem("st_admin_token", data.access_token);
-      localStorage.setItem("st_admin_email", data.email);
+      await api.post("/auth/login", { email, password });
+      // Auth token is now delivered as an httpOnly cookie by the backend.
+      // We keep a lightweight non-sensitive flag so the app can tell UI-state
+      // (e.g. show admin nav) without touching the token itself.
+      localStorage.setItem("st_admin_email", email);
       toast.success("Welcome, Admin");
       navigate("/admin");
     } catch (err) {

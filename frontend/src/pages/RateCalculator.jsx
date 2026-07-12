@@ -12,8 +12,12 @@ export default function RateCalculator() {
   const navigate = useNavigate();
 
   const canSubmit = useMemo(() => {
-    const d = parseFloat(distance), w = parseFloat(weight);
-    return !isNaN(d) && d > 0 && !isNaN(w) && w > 0;
+    const distanceNum = parseFloat(distance);
+    const weightNum = parseFloat(weight);
+    return (
+      Number.isFinite(distanceNum) && distanceNum > 0 &&
+      Number.isFinite(weightNum) && weightNum > 0
+    );
   }, [distance, weight]);
 
   const onCalc = async (e) => {
