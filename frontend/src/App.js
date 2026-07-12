@@ -2,6 +2,7 @@ import "@/index.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "sonner";
 import Layout from "@/components/Layout";
+import InstallPrompt from "@/components/InstallPrompt";
 import Home from "@/pages/Home";
 import RegisterTruck from "@/pages/RegisterTruck";
 import PostLoad from "@/pages/PostLoad";
@@ -16,6 +17,7 @@ function App() {
   return (
     <BrowserRouter>
       <Toaster position="top-center" richColors />
+      <InstallPrompt />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
