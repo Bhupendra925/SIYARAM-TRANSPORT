@@ -39,7 +39,7 @@ def _set_auth_cookie(response: Response, token: str) -> None:
         value=token,
         httponly=True,
         secure=COOKIE_SECURE,
-        samesite="lax",
+        samesite="none",
         max_age=COOKIE_MAX_AGE,
         path="/",
     )
@@ -49,7 +49,7 @@ def _clear_auth_cookie(response: Response) -> None:
     response.delete_cookie(
         key=COOKIE_NAME,
         path="/",
-        samesite="lax",
+        samesite="none",
         secure=COOKIE_SECURE,
     )
 
